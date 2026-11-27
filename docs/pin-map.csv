@@ -1,0 +1,26 @@
+group,port,klipper_section,role,driver,step,dir,enable,cs_uart,diag_pin,diag_jumper,power_jumper,mode,status
+stepper,MOTOR0,stepper_x,B rear,TMC5160T Pro,PF13,PF12,!PF14,PC4,PG6,fit,HV 54V,SPI,FINAL
+stepper,MOTOR1,stepper_y,A rear,TMC5160T Pro,PG0,PG1,!PF15,PD11,PG9,fit,HV 54V,SPI,FINAL
+stepper,MOTOR2_1,stepper_z,Z front left,TMC2209,PF11,PG3,!PG5,PC6,PG10,remove,VIN 24V,UART,FINAL (current placeholder)
+stepper,MOTOR3,stepper_z1,Z rear left,TMC2209,PG4,PC1,!PA2,PC7,PG11,remove,VIN 24V,UART,FINAL (current placeholder)
+stepper,MOTOR4,stepper_z2,Z rear right,TMC2209,PF9,PF10,!PG2,PF2,PG12,remove,VIN 24V,UART,FINAL (current placeholder)
+stepper,MOTOR5,stepper_z3,Z front right,TMC2209,PC13,PF0,!PF1,PE4,PG13,remove,VIN 24V,UART,FINAL (current placeholder)
+stepper,MOTOR6,stepper_x1,B front partner,TMC5160T Pro,PE2,PE3,!PD4,PE1,PG14,remove,HV 54V,SPI,FINAL
+stepper,MOTOR7,stepper_y1,A front partner,TMC5160T Pro,PE6,PA14,!PE0,PD3,PG15,remove,HV 54V,SPI,FINAL
+spi,SPI1,tmc5160 bus,MISO PA6 / MOSI PA7 / SCK PA5,,,,,,,,,,FINAL
+heater,HE1,heater_bed,bed SSR control,,PA3,,,,,,,,FINAL pin; SSR model placeholder
+heater,HE2,heater_generic chamber,chamber heater,,PB0,,,,,,,,PLACEHOLDER
+thermistor,TB,heater_bed sensor,bed thermistor,,PF3,,,,,,,,FINAL pin; type placeholder
+thermistor,T0,temperature_sensor chamber_top,chamber top rear (INDX ambient),,PF4,,,,,,,,FINAL Generic 3950
+thermistor,T1,temperature_sensor chamber_low,chamber low near bed level,,PF5,,,,,,,,FINAL Generic 3950
+thermistor,T2,temperature_fan electronics_bay (drives FAN1),electronics bay,,PF6,,,,,,,,FINAL Generic 3950
+thermistor,T3,temperature_sensor ssr_heatsink,SSR heatsink (metal cartridge clamped),,PF7,,,,,,,,FINAL Generic 3950
+fan,FAN0,fan,CPAP signal (24V power direct from LRS-350),,PA8,,,,,,VIN,,FINAL
+fan,FAN1,temperature_fan electronics_bay (T2),2x GDSTIME 6020 24V skirt fans,,PE5,,,,,,VIN,,FINAL
+fan,FAN2,temperature_fan exhaust (T0 PF4),12V 120mm Noctua exhaust fan,,PD12,,,,,,12V,,port FINAL; model PLACEHOLDER
+fan,FAN3,fan_generic filter,filter (post-commissioning),,PD13,,,,,,per filter,,RESERVED
+fan,FAN4,fan_generic bed_fans,4x 24V 5015 bed blowers,,PD14,,,,,,VIN,,FINAL
+fan,FAN5,controller_fan drivers,printed Octopus duct fan ~120mm 12V,,PD15,,,,,,12V,,FINAL
+heater,HE3,heater_fan chamber_heater (future),chamber heater fan if ever fitted (24V only),,PB11,,,,,,VIN,,RESERVED
+led,RGB,neopixel case,case lighting,,PB10,,,,,,,,PLACEHOLDER
+host,USB-C,mcu,Pi 5 USB,,PA11/PA12,,,,,,,,FINAL

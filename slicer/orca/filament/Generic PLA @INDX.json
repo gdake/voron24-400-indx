@@ -1,0 +1,35 @@
+{
+    "type": "filament",
+    "name": "Generic PLA @INDX",
+    "inherits": "Generic PLA @System",
+    "from": "User",
+    "instantiation": "true",
+    "version": "2.5.2.0",
+    "filament_settings_id": [
+        "Generic PLA @INDX"
+    ],
+    "compatible_printers": [],
+    "compatible_printers_condition": "printer_notes=~/.*Bondtech INDX.*/",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_high": [
+        "240"
+    ],
+    "filament_tower_interface_print_temp": [
+        "220"
+    ],
+    "idle_temperature": [
+        "0"
+    ],
+    "chamber_temperature": [
+        "0"
+    ],
+    "activate_chamber_temp_control": [
+        "0"
+    ],
+    "filament_id": "OFDSrzZ8"
+}

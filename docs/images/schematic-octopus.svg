@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1050" font-family="Helvetica, Arial, sans-serif" font-size="13" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1500" height="1050" fill="#fff"/>
+<text x="20" y="30" font-size="20" font-weight="bold">Sheet 2: Octopus Pro v1.1 connections (header → device), A4, 2026-11-27</text>
+<text x="20" y="50" fill="#555">Set every jumper BEFORE fitting drivers or plugging fans. Pins and config names: pin-map.md. Board header labels match the BTT v1.1 pin diagram.</text>
+
+<!-- board -->
+<rect x="480" y="80" width="540" height="900" rx="10" fill="#eef3f8" stroke="#2c3e50" stroke-width="2"/>
+<text x="500" y="108" font-size="17" font-weight="bold">BTT Octopus Pro v1.1 (STM32H723)</text>
+
+<!-- driver table inside board -->
+<text x="500" y="140" font-weight="bold">Driver slots: power jumper · mode jumpers · DIAG jumper</text>
+<g font-size="12">
+<text x="500" y="162" fill="#7d3c98">MOTOR0   TMC5160T Pro   HV (left)   SPI ×4   DIAG ON</text>
+<text x="500" y="180" fill="#7d3c98">MOTOR1   TMC5160T Pro   HV (left)   SPI ×4   DIAG ON</text>
+<text x="500" y="198" fill="#c0392b">MOTOR2_1 TMC2209        VIN (right) UART ×1  DIAG off</text>
+<text x="500" y="216" fill="#c0392b">MOTOR3   TMC2209        VIN (right) UART ×1  DIAG off</text>
+<text x="500" y="234" fill="#c0392b">MOTOR4   TMC2209        VIN (right) UART ×1  DIAG off</text>
+<text x="500" y="252" fill="#c0392b">MOTOR5   TMC2209        VIN (right) UART ×1  DIAG off</text>
+<text x="500" y="270" fill="#7d3c98">MOTOR6   TMC5160T Pro   HV (left)   SPI ×4   DIAG off</text>
+<text x="500" y="288" fill="#7d3c98">MOTOR7   TMC5160T Pro   HV (left)   SPI ×4   DIAG off</text>
+<text x="500" y="308" fill="#c0392b" font-weight="bold">A TMC2209 on an HV jumper is destroyed. Check twice.</text>
+</g>
+<text x="500" y="340" font-weight="bold">Other jumpers</text>
+<g font-size="12">
+<text x="500" y="360">USB 5V power jumper: REMOVED   ·   Probe voltage: n/a   ·   CAN 120R: n/a</text>
+<text x="500" y="378">Fan voltage: FAN0 VIN · FAN1 VIN · FAN2 12V · FAN3 per filter · FAN4 VIN · FAN5 12V</text>
+<text x="500" y="396">MAX31865 DIP: n/a   ·   12V fans total ≤ ~2.5 A (A13)</text>
+</g>
+
+<!-- Left side: motors -->
+<g>
+<rect x="20" y="80" width="420" height="150" rx="6" fill="#f2e9f8" stroke="#7d3c98"/>
+<text x="30" y="102" font-weight="bold">AWD X/Y motors (LDO 42STH48-2504AH), 54V</text>
+<text x="30" y="124">MOTOR0 ← B drive, rear      (stepper_x)</text>
+<text x="30" y="142">MOTOR1 ← A drive, rear      (stepper_y)</text>
+<text x="30" y="160">MOTOR6 ← B front partner    (stepper_x1)</text>
+<text x="30" y="178">MOTOR7 ← A front partner    (stepper_y1)</text>
+<text x="30" y="198" font-size="12">Pair by belt: front partner drives the same belt,</text>
+<text x="30" y="214" font-size="12">diagonally opposite. 22 AWG, Micro-Fit 4p at motor.</text>
+<path d="M440 150 H480" stroke="#7d3c98" stroke-width="3"/>
+</g>
+<g>
+<rect x="20" y="250" width="420" height="120" rx="6" fill="#fdecec" stroke="#c0392b"/>
+<text x="30" y="272" font-weight="bold">Z motors (model TBD), 24V</text>
+<text x="30" y="294">MOTOR2_1 ← Z front left    (stepper_z)</text>
+<text x="30" y="312">MOTOR3   ← Z rear left     (stepper_z1)</text>
+<text x="30" y="330">MOTOR4   ← Z rear right    (stepper_z2)</text>
+<text x="30" y="348">MOTOR5   ← Z front right   (stepper_z3)</text>
+<path d="M440 300 H480" stroke="#c0392b" stroke-width="3"/>
+</g>
+
+<!-- Left: thermistors -->
+<g>
+<rect x="20" y="400" width="420" height="190" rx="6" fill="#fff8e6" stroke="#b7950b"/>
+<text x="30" y="422" font-weight="bold">Thermistors (JST-XH 2p, no polarity), Generic 3950</text>
+<text x="30" y="444">TB (PF3) ← bed, Keenovo built-in NTC (red leads)</text>
+<text x="30" y="462">T0 (PF4) ← chamber_top: high rear, dock height, ~1.1 m</text>
+<text x="30" y="480">T1 (PF5) ← chamber_low: ~50 mm above bed, ~0.5 m</text>
+<text x="30" y="498">T2 (PF6) ← electronics_bay: downstream of drivers</text>
+<text x="30" y="516">T3 (PF7) ← ssr_heatsink: cartridge clamped to heatsink</text>
+<text x="30" y="540" font-size="12">Chamber sensors: Micro-Fit 2p inline at the deck.</text>
+<text x="30" y="556" font-size="12">Twisted 24–26 AWG, away from 54V motor wires and mains.</text>
+<text x="30" y="574" font-size="12" fill="#555">All four T0–T3 plugged before first Kalico start (A10).</text>
+<path d="M440 490 H480" stroke="#b7950b" stroke-width="3"/>
+</g>
+
+<!-- Left: heaters -->
+<g>
+<rect x="20" y="610" width="420" height="110" rx="6" fill="#f6f1ea" stroke="#333"/>
+<text x="30" y="632" font-weight="bold">Heater outputs</text>
+<text x="30" y="654">HE1 (PA3) + → SSR INPUT 3+,  − → SSR INPUT 4−</text>
+<text x="30" y="672">HE0, HE2: spare · HE3 (PB11): reserved heater fan</text>
+<text x="30" y="690">BED-OUT: not used</text>
+<text x="30" y="708" font-size="12" fill="#c0392b">Leave HE1 unplugged until Kalico is flashed.</text>
+<path d="M440 660 H480" stroke="#888" stroke-width="3"/>
+</g>
+
+<!-- Right: fans -->
+<g>
+<rect x="1060" y="80" width="420" height="230" rx="6" fill="#eaf4fb" stroke="#2471a3"/>
+<text x="1070" y="102" font-weight="bold">Fan ports (switch the − wire; XH 2p)</text>
+<text x="1070" y="124">FAN0 (PA8) VIN → CPAP adapter signal</text>
+<text x="1070" y="142">FAN1 (PE5) VIN → 2× GDSTIME 6020 24V skirt fans</text>
+<text x="1070" y="158" font-size="12">   in parallel; one blows in, one out (cross-flow)</text>
+<text x="1070" y="178">FAN2 (PD12) 12V → Noctua NF-F12 iPPC exhaust</text>
+<text x="1070" y="196">FAN3 (PD13) reserved → filter, later</text>
+<text x="1070" y="214">FAN4 (PD14) VIN → 4× 24V 5015 bed blowers (2 pairs)</text>
+<text x="1070" y="232">FAN5 (PD15) 12V → ~120 mm driver-duct fan</text>
+<text x="1070" y="250">FAN6/FAN7 always-on: spare</text>
+<text x="1070" y="272" font-size="12">4-pin PC fans: use +/− only, leave PWM wire open.</text>
+<text x="1070" y="290" font-size="12" fill="#c0392b">12V fan on a VIN jumper burns out. Set jumper first.</text>
+<path d="M1020 190 H1060" stroke="#2471a3" stroke-width="3"/>
+</g>
+
+<!-- Right: USB / host -->
+<g>
+<rect x="1060" y="340" width="420" height="200" rx="6" fill="#e8f6ee" stroke="#1e8449"/>
+<text x="1070" y="362" font-weight="bold">USB and host</text>
+<text x="1070" y="384">Octopus USB-C ← Pi 5 USB-A (~1.5 m, Pi high on rear)</text>
+<text x="1070" y="402">Pi USB ports (4): Octopus · INDX Link Board ·</text>
+<text x="1070" y="420">   screen TOUCH (µUSB) · webcam</text>
+<text x="1070" y="438">Pi → Link Board: USB-A → USB-C, 15–20 cm</text>
+<text x="1070" y="456">Link Board → head: 178 cm XT30 2+2 Link Cable</text>
+<text x="1070" y="474" font-size="12" fill="#b7950b">2 m rule: USB + Link Cable ≤ 2.0 m total</text>
+<text x="1070" y="492">Pi micro-HDMI → screen HDMI (the builder's cable)</text>
+<text x="1070" y="510">Beacon → INDX head USB port (D+/D− labels swapped)</text>
+<text x="1070" y="528" font-size="12">Link Board and head comms switches both on USB</text>
+<path d="M1020 400 H1060" stroke="#1e8449" stroke-width="3"/>
+</g>
+
+<!-- Right: unused -->
+<g>
+<rect x="1060" y="570" width="420" height="150" rx="6" fill="#f4f4f4" stroke="#888"/>
+<text x="1070" y="592" font-weight="bold">Not connected</text>
+<text x="1070" y="614">STOP0–7 empty (sensorless/load cell), except</text>
+<text x="1070" y="632">   STOP2 PG10: reserved house-fan demand out (A13)</text>
+<text x="1070" y="650">Probe (PC5), BLTouch (PB6/PB7), PS-ON, Power-Det</text>
+<text x="1070" y="668">EXP1/EXP2, CAN header, MAX31865</text>
+<text x="1070" y="686">RGB (PB10): case light, if ever added</text>
+<text x="1070" y="704">Pi header on Octopus: not used (Pi on RS-25-5)</text>
+</g>
+
+<!-- board inner listing of headers -->
+<text x="500" y="440" font-weight="bold">Header summary</text>
+<g font-size="12">
+<text x="500" y="462">MOTOR-POWER ← LOP 54V (52V)   ·   POWER ← LRS 24V</text>
+<text x="500" y="480">MOTOR0–7: motors as left   ·   TB, T0–T3: thermistors as left</text>
+<text x="500" y="498">HE1 → SSR   ·   FAN0–5 as right   ·   USB-C → Pi</text>
+<text x="500" y="516">DIAG jumpers M0, M1 only → PG6 / PG9 (diag1_pin ^!PG6 / ^!PG9)</text>
+<text x="500" y="534">5160 SPI bus: PA5 SCK · PA6 MISO · PA7 MOSI</text>
+</g>
+<text x="500" y="580" font-weight="bold">Bench check before drivers go in</text>
+<g font-size="12">
+<text x="500" y="602">1. Jumpers set as above, no drivers fitted.</text>
+<text x="500" y="620">2. Power on. Measure VM at each socket:</text>
+<text x="500" y="638">   MOTOR0/1/6/7 ≈ 52V · MOTOR2–5 ≈ 24V.</text>
+<text x="500" y="656">3. Power off, wait for LEDs out, fit drivers (heatsinks on).</text>
+<text x="500" y="674">4. Flash Kalico (A6) before HE1 is connected.</text>
+<text x="500" y="692">5. LOP must be ON whenever Kalico starts (5160 SPI).</text>
+</g>
+<text x="500" y="740" font-weight="bold">Lengths (estimates, bay under deck; measure)</text>
+<g font-size="12">
+<text x="500" y="762">AWD rear motors ~0.8–1.0 m · AWD front motors ~1.2–1.4 m</text>
+<text x="500" y="780">Z motors ~0.3–0.6 m · bed ~0.4 m · CPAP leads ~1.5 m</text>
+<text x="500" y="798">Exhaust fan (back panel, top) ~1.2 m · bed fans ~0.5 m</text>
+<text x="500" y="816">Screen cables from rear-top Pi ~1.5–2 m</text>
+</g>
+<text x="500" y="860" fill="#555" font-size="12">Sheet 1: mains and DC power. Overview: wiring-diagram.svg.</text>
+<text x="500" y="878" fill="#555" font-size="12">Full detail: wiring-plan.md, pin-map.md, A13 fan plan.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNjJiYjhjZC04OTRkLTQxOTEtYjMxYS0wZGJkZWNjYzk4M2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGTXMf3CpYxCR7njRSkm5CoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplMDYyMzkxMS1jNzI2LTQwODktYTBlMC04Y2I0YWFkMDM5NWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonmjkv3INir1TXzmMhf/j1QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggqbuWN8YC1IpxwQa+5Un7w6u+BAu3gu9oN5qMjaCX8LukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJVE1IX1Mih3HYNi5WKUHd0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH/73lFxhxMqiQHALCUtl3cXrCoznYTgvkDj51zuzrc6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSVBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA2MmJiOGNkLTg5NGQtNDE5MS1iMzFhLTBkYmRlY2NjOTgzYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEwNDA2M2JhLTIwNjYtNDJiOC1hMWU5LTU5NGRlY2M5MWE3NnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCpu5Y3xgLUinHBBr7lSfvDq74EC7eC72g3moyNoJfwu6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggD24jtxID5Ll6JBGfHZiC+fX4ZcsgrAHRCz7O1iKhlueiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggg1wGus+w/l1I6LRZt/3aA2qWPQxazZvkHte0BLj7Hh10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGX295HhRMk0GNE/uL80JXG1O6JeozfmXPdAGt+uistJwJiXqJ4e8lbrQ8c1Wlm1GDlF6Lpl/18xnX/wa293MYg=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" font-family="Helvetica, Arial, sans-serif" font-size="13" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1500" height="1000" fill="#fff"/>
+<text x="20" y="30" font-size="20" font-weight="bold">Sheet 1: Mains and DC power (terminal level), Voron 2.4 400 INDX, A4, 2026-11-27</text>
+<text x="20" y="50" fill="#555">Brown = L (live) · Blue = N · Green dashed = PE (earth) · Red = +24V · Purple = +54V (start 52V) · Orange = +5V · Black = 0V. Gauge on each run. Work only with the plug pulled.</text>
+
+<!-- Inlet -->
+<rect x="20" y="80" width="160" height="150" rx="6" fill="#f6f1ea" stroke="#333"/>
+<text x="30" y="102" font-weight="bold">IEC C14 inlet</text>
+<text x="30" y="120">switched + fused</text>
+<text x="30" y="138">15 A (UL) rated</text>
+<text x="30" y="156">fuse 12–15 A slow-blow</text>
+<text x="30" y="190">L ●</text><text x="30" y="208">N ●</text><text x="30" y="226">PE ●</text>
+
+<!-- Wago bars -->
+<rect x="260" y="160" width="120" height="30" fill="#e9dccd" stroke="#7a4b24"/><text x="268" y="180" font-weight="bold">Wago L (221-415)</text>
+<rect x="260" y="250" width="120" height="30" fill="#dbe6f5" stroke="#2c5aa0"/><text x="268" y="270" font-weight="bold">Wago N (221-415)</text>
+<rect x="260" y="340" width="120" height="30" fill="#ddf0e1" stroke="#1e8449"/><text x="268" y="360" font-weight="bold">Wago PE (221-415)</text>
+<path d="M60 186 H200 V175 H260" stroke="#7a4b24" stroke-width="4" fill="none"/>
+<path d="M60 204 H215 V265 H260" stroke="#2c5aa0" stroke-width="4" fill="none"/>
+<path d="M60 222 H230 V355 H260" stroke="#1e8449" stroke-width="3" stroke-dasharray="8 4" fill="none"/>
+<text x="190" y="150" font-size="11">16 AWG</text>
+
+<!-- PSUs -->
+<rect x="520" y="80" width="220" height="130" rx="6" fill="#fdecec" stroke="#c0392b"/>
+<text x="530" y="102" font-weight="bold">LRS-350-24 (24.0V, 14.6 A)</text>
+<text x="530" y="124">screw: L · N · FG</text>
+<text x="530" y="142">−V −V −V  +V +V +V</text>
+<text x="530" y="166" font-size="12">pair 1 → Octopus POWER</text>
+<text x="530" y="182" font-size="12">pair 2 → INDX Link Board</text>
+<text x="530" y="198" font-size="12">pair 3 → CPAP adapter board</text>
+
+<rect x="520" y="240" width="220" height="140" rx="6" fill="#f2e9f8" stroke="#7d3c98"/>
+<text x="530" y="262" font-weight="bold">LOP-600-54 (set 52.0V)</text>
+<text x="530" y="282">AC: CN1 JST-VH 3p</text>
+<text x="530" y="298">  pin1 L · pin2 empty · pin3 N</text>
+<text x="530" y="316">DC: +V, −V (M3.5 screws)</text>
+<text x="530" y="334">CN3 remote sense: leave open</text>
+<text x="530" y="352" fill="#1e8449" font-weight="bold">PE: ring lug in MARKED</text>
+<text x="530" y="368" fill="#1e8449" font-weight="bold">mounting hole (no FG screw)</text>
+
+<rect x="520" y="410" width="220" height="90" rx="6" fill="#fff3e3" stroke="#e67e22"/>
+<text x="530" y="432" font-weight="bold">RS-25-5 (trim to 5.1V at Pi)</text>
+<text x="530" y="452">screw: L · N · FG · −V · +V</text>
+<text x="530" y="470" font-size="12">+V → Pi GPIO + screen POWER</text>
+<text x="530" y="486" font-size="12">−V → 0V star</text>
+
+<!-- AC feeds to PSUs -->
+<g stroke-width="3" fill="none">
+<path d="M380 168 H440 V110 H520" stroke="#7a4b24"/><path d="M380 258 H450 V125 H520" stroke="#2c5aa0"/>
+<path d="M440 168 V275 H520" stroke="#7a4b24"/><path d="M450 258 V295 H520" stroke="#2c5aa0"/>
+<path d="M440 275 V440 H520" stroke="#7a4b24"/><path d="M450 295 V455 H520" stroke="#2c5aa0"/>
+</g>
+<text x="455" y="400" font-size="11">18 AWG to each PSU</text>
+
+<!-- Bed circuit -->
+<rect x="260" y="560" width="190" height="110" rx="6" fill="#f6f1ea" stroke="#333"/>
+<text x="270" y="582" font-weight="bold">SSR Omron G3NA-210B-UTU</text>
+<text x="270" y="600">on finned heatsink + paste</text>
+<text x="270" y="618">LOAD 1 ← L (Wago L)</text>
+<text x="270" y="636">LOAD 2 → bed connector pin 1</text>
+<text x="270" y="654">INPUT 3+ / 4− ← Octopus HE1</text>
+<path d="M380 182 H420 V560" stroke="#7a4b24" stroke-width="4" fill="none"/>
+<text x="426" y="520" font-size="11">16 AWG</text>
+<rect x="260" y="720" width="190" height="70" rx="6" fill="#fff" stroke="#333"/>
+<text x="270" y="742" font-weight="bold">Bed disconnect</text>
+<text x="270" y="760">Micro-Fit 3p: 1 L(sw) · 2 N · 3 PE</text>
+<text x="270" y="778" font-size="12">16 AWG pins</text>
+<path d="M320 670 V720" stroke="#7a4b24" stroke-width="4"/>
+<rect x="240" y="830" width="420" height="120" rx="6" fill="#fdf3e6" stroke="#333"/>
+<text x="250" y="852" font-weight="bold">Bed: Keenovo 400×400, 1000 W, 120V (8.3 A)</text>
+<text x="250" y="872">pin 1 → 150°C thermal fuse → heater (white) → pin 2 (N)</text>
+<text x="250" y="890">pin 3 PE → ring lug on bed plate</text>
+<text x="250" y="908">built-in NTC 100K 3950 (red leads) → Octopus TB (PF3), JST-XH 2p</text>
+<text x="250" y="926" fill="#555" font-size="12">bed max_power: start 0.8, raise to 1.0 after SSR soak test (A10)</text>
+<path d="M320 790 V830" stroke="#7a4b24" stroke-width="4"/>
+<path d="M380 280 H470 V800 H350 V830" stroke="#2c5aa0" stroke-width="4" fill="none"/>
+<text x="476" y="700" font-size="11" fill="#2c5aa0">N, 16 AWG</text>
+
+<!-- Octopus power -->
+<rect x="900" y="80" width="260" height="190" rx="6" fill="#eef3f8" stroke="#2c3e50" stroke-width="2"/>
+<text x="910" y="102" font-weight="bold">Octopus Pro v1.1 power terminals</text>
+<text x="910" y="126">MOTOR-POWER  + / −  ← 54V (52V)</text>
+<text x="910" y="146">POWER  + / −  ← 24V</text>
+<text x="910" y="166">BED-POWER: empty</text>
+<text x="910" y="186">USB-power jumper: REMOVED</text>
+<text x="910" y="206">HE1 + / − → SSR INPUT 3+ / 4−</text>
+<text x="910" y="226" fill="#c0392b" font-size="12">connect HE1 only after Kalico</text>
+<text x="910" y="242" fill="#c0392b" font-size="12">is flashed (Voron warning)</text>
+<path d="M740 150 H820 V146 H900" stroke="#c0392b" stroke-width="3"/>
+<text x="760" y="142" font-size="11">16–18 AWG</text>
+<path d="M740 320 H840 V126 H900" stroke="#7d3c98" stroke-width="3" fill="none"/>
+<text x="760" y="314" font-size="11" fill="#7d3c98">16–18 AWG, nothing else on LOP</text>
+<path d="M900 206 H870 V540 H700 V610 H450" stroke="#888" stroke-width="2" fill="none"/>
+<text x="560" y="604" font-size="11" fill="#555">HE1 → SSR control, 22 AWG</text>
+
+<!-- Link board, CPAP, Pi -->
+<rect x="1200" y="80" width="280" height="90" rx="6" fill="#fdecec" stroke="#c0392b"/>
+<text x="1210" y="102" font-weight="bold">INDX Link Board</text>
+<text x="1210" y="122">24V in: included AWG18 330 mm leads</text>
+<text x="1210" y="140">switch: USB · 4 A fuse</text>
+<text x="1210" y="158" font-size="12">Pi + Link Board high on rear (the builder)</text>
+<path d="M740 182 H780 V64 H1340 V80" stroke="#c0392b" stroke-width="3" fill="none"/>
+<text x="1150" y="74" font-size="11" fill="#c0392b">LRS pair 2</text>
+
+<rect x="1200" y="200" width="280" height="90" rx="6" fill="#fdecec" stroke="#c0392b"/>
+<text x="1210" y="222" font-weight="bold">CPAP adapter board</text>
+<text x="1210" y="242">24V in: 20 AWG, extend to ~1.5 m</text>
+<text x="1210" y="260">signal: Octopus FAN0 (XH 2.54)</text>
+<text x="1210" y="278" font-size="12">blower at top-rear exhaust housing</text>
+<path d="M740 198 H800 V295 H1180 V245 H1200" stroke="#c0392b" stroke-width="3" fill="none"/>
+<text x="1000" y="290" font-size="11" fill="#c0392b">LRS pair 3</text>
+
+<rect x="1200" y="330" width="280" height="140" rx="6" fill="#e8f6ee" stroke="#1e8449"/>
+<text x="1210" y="352" font-weight="bold">Raspberry Pi 5</text>
+<text x="1210" y="372">GPIO pin 2 (or 4) = +5V</text>
+<text x="1210" y="390">GPIO pin 6 = GND</text>
+<text x="1210" y="408">16 AWG up the rear</text>
+<text x="1210" y="426" font-size="12">config: usb_max_current_enable=1,</text>
+<text x="1210" y="442" font-size="12">EEPROM PSU_MAX_CURRENT=5000 (A5)</text>
+<rect x="1200" y="490" width="280" height="60" rx="6" fill="#e8f0fb" stroke="#2471a3"/>
+<text x="1210" y="512" font-weight="bold">Screen ZC070I-C POWER (µUSB)</text>
+<text x="1210" y="532">5V pigtail from RS-25-5 +V/−V</text>
+<path d="M740 470 H1100 V380 H1200" stroke="#e67e22" stroke-width="3" fill="none"/>
+<path d="M1100 470 V520 H1200" stroke="#e67e22" stroke-width="3" fill="none"/>
+
+<!-- 0V star -->
+<rect x="900" y="620" width="300" height="110" rx="6" fill="#f2f2f2" stroke="#000"/>
+<text x="910" y="642" font-weight="bold">DC 0V star (one Wago 221-415)</text>
+<text x="910" y="662">• LRS-350 −V</text>
+<text x="910" y="680">• LOP-600 −V (own wire)</text>
+<text x="910" y="698">• RS-25-5 −V</text>
+<text x="910" y="716" fill="#555" font-size="12">optional: ONE bond 0V → PE, here only</text>
+<path d="M740 205 H760 V650 H900" stroke="#000" stroke-width="2" fill="none"/>
+<path d="M740 365 H770 V670 H900" stroke="#000" stroke-width="2" fill="none"/>
+<path d="M740 490 H780 V690 H900" stroke="#000" stroke-width="2" fill="none"/>
+
+<!-- PE -->
+<path d="M260 362 H245 V985 H1480" stroke="#1e8449" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+<rect x="700" y="790" width="500" height="160" rx="6" fill="#eefaf1" stroke="#1e8449"/>
+<text x="710" y="812" font-weight="bold" fill="#1e8449">PE (earth) bonds from the PE Wago, 16–18 AWG green/yellow</text>
+<text x="710" y="834">1. LRS-350 FG screw   2. RS-25-5 FG screw</text>
+<text x="710" y="854">3. LOP-600 marked mounting hole (ring lug)</text>
+<text x="710" y="874">4. Frame: ring lug + star washer on a T-nut (bite through anodizing)</text>
+<text x="710" y="894">5. Bed plate (via bed connector pin 3)   6. DIN rail(s)</text>
+<text x="710" y="914">Check: each point &lt; 1 Ω to the inlet PE pin; L and N open to PE.</text>
+<text x="710" y="934" fill="#555" font-size="12">Detail: wiring-plan.md §1–§4. Octopus side: Sheet 2.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiM2YzNDQzNi1kZDAxLTRhOTUtODFiZC1jZjEwYWExN2NjYzIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaI/4pP4drXo5LHs8FSIRrIEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyNjg0MjI3OC0zMDMyLTQzM2EtODFhZC1hNTJlY2ZmODFkM2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZSSMCPX6j5DThztFOehc6AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzhtALd2bDB0Nb5lE0GjHfhIRq5fR5D2WP4wcZVMPHuqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHFY66o9O35oFsnpYQ+u9/4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDsl8yn3kxn6MlikPorgiFyappaSrGVB43Rkng5MJejgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSZjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIzZjM0NDM2LWRkMDEtNGE5NS04MWJkLWNmMTBhYTE3Y2NjMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYyYzg4OGVjLTU2YjQtNDNjMy04NTMyLTg0NTMwZDNmZTQ1ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDOG0At3ZsMHQ1vmUTQaMd+EhGrl9HkPZY/jBxlUw8e6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggG9JP1wfXq01+RhdGzLvmt1ndr3Lrv/s6BpgnmABF1LuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggdgUsaWPzhEEoGP7X1A9/EIUp1W4Nf9HOqvqyYD//Vl10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHSHf1FM43pI1HN5gyqshdjS7sjL07iRtUqMvv4TH+n9nSMxOWhdKm09rJLLbCI8MhgbdqzlLj5vg9QgjmmmvUk=</c2pa:manifest></metadata></svg>

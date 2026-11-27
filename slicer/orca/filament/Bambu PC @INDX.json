@@ -1,0 +1,34 @@
+{
+    "type": "filament",
+    "name": "Bambu PC @INDX",
+    "inherits": "Bambu PC @System",
+    "from": "User",
+    "instantiation": "true",
+    "version": "2.5.2.0",
+    "filament_settings_id": [
+        "Bambu PC @INDX"
+    ],
+    "compatible_printers": [],
+    "compatible_printers_condition": "printer_notes=~/.*Bondtech INDX.*/",
+    "nozzle_temperature": [
+        "280"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "270"
+    ],
+    "nozzle_temperature_range_high": [
+        "290"
+    ],
+    "filament_tower_interface_print_temp": [
+        "280"
+    ],
+    "idle_temperature": [
+        "0"
+    ],
+    "chamber_temperature": [
+        "50"
+    ],
+    "activate_chamber_temp_control": [
+        "0"
+    ]
+}

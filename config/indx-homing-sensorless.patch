@@ -1,0 +1,54 @@
+# A9 -> A8: change to BondtechAB/INDX macros/homing.cfg (commit 566e4d1)
+# for sensorless X/Y on Kalico. Apply inside the single [homing_override].
+#
+# With Kalico, home_current in each [tmc5160] section already lowers and
+# restores all four AWD drivers around every G28 X / G28 Y (checked in
+# Kalico source, homing.py _set_homing_current). The only change needed is
+# a pause between the Y and X homes so the stall flag clears.
+#
+# Also set in indx.cfg (TOOL_POSITIONS):
+#   variable_dock_dir: -1         # docks at the FRONT (min Y), the INDX default. Tentative, pending fit test.
+#                                 # (1 only if the docks go back to the rear)
+#   variable_clearance_y: <bed side of the docks: highest t{n}_dock_y + 26 or more>
+
+--- a/macros/homing.cfg
++++ b/macros/homing.cfg
+@@ [homing_override] gcode, step 2 @@
+     # 2. Home Y first (X-first can sweep into tools)
+     {% if home_y %}
+         G28 Y
++        {% if home_x %}
++            # A9: let the TMC stall flag clear before the X home (CoreXY
++            # sensorless guidance, Kalico/Klipper TMC_Drivers.md)
++            G4 P1000
++        {% endif %}
+     {% endif %}
+
+#####################################################################
+# ALTERNATIVE - only if the printer runs mainline Klipper instead of
+# Kalico (no home_current there). Replace "G28 Y" and "G28 X" in the
+# override with _A9_SENSORLESS_HOME AXIS=Y / AXIS=X, keep the G4 above,
+# and remove home_current/current_change_dwell_time/min_home_dist/
+# use_sensorless_homing from the stepper/tmc sections, setting
+# homing_retract_dist: 0 instead.
+#####################################################################
+#[gcode_macro _A9_SENSORLESS_HOME]
+#variable_home_current: 1.0
+#gcode:
+#    {% set axis = params.AXIS|upper %}
+#    {% set hc = printer["gcode_macro _A9_SENSORLESS_HOME"].home_current|float %}
+#    {% set cfg = printer.configfile.settings %}
+#    {% for s in ["stepper_x", "stepper_x1", "stepper_y", "stepper_y1"] %}
+#        SET_TMC_CURRENT STEPPER={s} CURRENT={hc}
+#    {% endfor %}
+#    G4 P200
+#    G28 {axis}
+#    # back off the stop: Y homes to max (rear) and X to max, so both -10
+#    G91
+#    G0 {axis}-10 F2400
+#    G90
+#    M400
+#    {% for s in ["stepper_x", "stepper_x1", "stepper_y", "stepper_y1"] %}
+#        SET_TMC_CURRENT STEPPER={s} CURRENT={cfg["tmc5160 " ~ s].run_current}
+#    {% endfor %}
+#    G4 P200
