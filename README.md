@@ -29,7 +29,7 @@ This repo holds everything made for the build: original printed parts (STEP, STL
 | [`config/`](config) | `printer.cfg`, INDX config and homing, PRINT_START, dock layout includes, sensorless homing, Octopus Kalico build config, Moonraker |
 | [`pi-setup/`](pi-setup) | Pi 5 setup scripts (base system, KIAUH/Kalico, Beacon + INDX add-ons) |
 | [`slicer/`](slicer) | OrcaSlicer INDX printer/process/filament presets (8T and 9T) |
-| [`cad/`](cad) | Notes and scripts for the full-printer CAD model. Full STEP assemblies are on the Releases page |
+| [`cad/`](cad) | Notes and scripts for the full-printer CAD model. Full STEP assemblies are on the [Releases page](https://github.com/gdake/voron24-400-indx/releases/tag/cad-2026-11-27) |
 | [`photos/`](photos) | Build photos |
 | [`links.md`](links.md) | Every upstream repo, doc and model used, with versions |
 
