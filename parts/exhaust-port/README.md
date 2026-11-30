@@ -24,3 +24,7 @@ ASA or ABS, 4 walls, 25% infill. Print upright as modelled (panel face vertical,
 - Where the top rear extrusion sits relative to the back panel, so the top slots land on it (box placement in plan §5c). If the box ends up lower, extend `TAB_H` in `exhaust_port.py`, or use a vertical extrusion and rotate the tabs.
 - That nothing on the back of the printer (CPAP hood, umbilical, panel clips) overlaps the 134 mm footprint.
 - That the 116 mm hole clears the inside of the chamber (nothing in the chamber moves through the 4 mm ring zone near the back panel).
+
+## Variant B: side exit (if the shelf covers the gap behind the printer)
+
+`exhaust_port_120mm_4in_SIDE_EXIT.stl/.step` (source `exhaust_port_side_exit.py`, preview `exhaust_port_side_exit_preview.png`). Same fan mounting, clamp ring and tabs. The box is 136 mm tall, and the 4-inch collar points horizontally toward the printer's right side. Overall X span is −67 to +117, Z −14 to 196, and depth is still 108 mm. With the box at X 311..445 (CAD frame), the collar ends at about X 495, past the frame's right edge (482), so the duct can turn up beside the printer instead of behind it.

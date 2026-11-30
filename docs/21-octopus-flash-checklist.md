@@ -6,7 +6,7 @@ Firmware is **Kalico** on all three boards. Every command below runs over SSH on
 
 **Checked against:** Kalico `122c70c` (2026-11-23), Katapult `3b973a4`, beacon_klipper `3ccd2e6`, INDX wiki `566e4d1`, BTT Octopus Pro repo `60a01f4`. I built both Kalico firmwares (Octopus and INDX) from that Kalico commit in the cloud, and both compiled cleanly. Nothing has been flashed to real hardware yet.
 
-**Decided (2026-11-24):** Octopus first flash by **SD card, no Katapult**. The Octopus is new out of the box, so BTT's stock bootloader should be present. DFU is kept only as the fallback Route B.
+**Decided (the builder, 2026-11-24):** Octopus first flash by **SD card, no Katapult**. The Octopus is new out of the box, so BTT's stock bootloader should be present. DFU is kept only as the fallback Route B.
 
 ---
 

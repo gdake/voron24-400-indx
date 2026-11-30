@@ -78,6 +78,7 @@ Not docked: one 0.4 CHT (and the 0.6 on 8T). T0 is the tool INDX fetches for hom
 - Bambu: PLA Basic, PLA Matte, PETG HF, ABS, ASA, PC, TPU 95A. eSUN: PLA+, PETG. Generic: PLA, PETG, ABS, ASA, PC, PA (nylon), TPU.
 - All nozzle temperatures and the max of each temperature range are capped at **300°C** (INDX limit). The real enforcement is `max_temp: 300` in the Klipper `[extruder]`.
 - Standby/idle temperature is 0 on every filament.
+- Bed temperatures are capped at **120°C**, the heater's limit (the installed bed thermal fuse is 150°C, per the builder on 2026-11-28). None of the current 16 filaments goes above 110°C (PC is the highest); `gen.py` caps any filament added later.
 - Max volumetric speed, flow ratio and pressure advance are left at Orca's library values for a standard direct-drive hotend. They are conservative for INDX CHT (Bondtech rates the head at 40 mm³/s), and should be tuned per tool with Orca's flow and max-volumetric calibrations once the printer runs.
 - No carbon-fibre or glass-filled filaments yet: Bondtech lists CHT for non-abrasive filaments, and it isn't known yet whether any of your tools are hardened. Say if you want CF/GF profiles and which tool would run them.
 - TPU goes in **T6** (the non-CHT 0.4). OrcaSlicer can't lock a filament to one tool, so that's on you when assigning filaments.

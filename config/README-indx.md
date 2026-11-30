@@ -27,6 +27,8 @@ Not covered: anything that needs real probing or hardware (QGL, the Beacon scan,
 - **Beacon mesh call:** `BED_MESH_CALIBRATE PROBE_METHOD=proximity`. In Kalico (which has a multi-probe `ProbeList`), beacon_klipper turns `PROBE_METHOD=proximity` into its own scan. A plain `BED_MESH_CALIBRATE` goes to the default probe, the load cell, and taps every point. The INDX wiki's `PROBE=scanner METHOD=rapid_scan` is for Bondtech's own eddy coil, not Beacon. `register_as_probe: false` and `prefixed_probe_commands: true` are already in A7's `[beacon]`.
 - **PRINT_START order:** bed heat and optional soak, `G28` (fetches T0 and homes Z on it), QGL with the load cell, `G28 Z`, cold Beacon scan (adaptive), pick the first tool, heat it, purge. No nozzle heat happens before a tool is on the head. If the job starts on T0, it only heats, so single-tool T0 test prints work before the docks are measured.
 - **PRINT_END** parks the tool in its dock (heater off), then turns the motors off. Before the docks are measured, the tool stays on the head and the head moves to the bed centre (never toward the docks).
+- **Camera keep-out** (CAD hub, 2026-11-28, head envelope): the nozzle must never be at X < 42 AND Y < 29. Checked: docks start at X 55, `clearance_y` raised to 35 for margin (INDX needs only 31), the purge line starts at X 30 / Y 41 and runs +X, `PRINT_END` parks at the bed centre, and homing goes Y to the rear and X to the right. None of them enter the box. Keep `t0_x` ≥ 50, `clearance_y` ≥ 35, and the purge at Y ≥ 29.
+- **Bed:** `PRINT_START` refuses BED above 120 °C (`bed_max`). the builder's installed bed thermal fuse is 150 °C, and printer.cfg `heater_bed` max_temp is 125 °C (2026-11-28). No INDX macro sets a bed temperature.
 - **Chamber:** waits only if CHAMBER > 0 and a `[temperature_sensor chamber]` exists (it is commented out in A7). The wait goes in one-minute steps up to 30 minutes, then prints anyway with a console note. Anything over 60 °C is refused (INDX head ambient limit).
 
 ## Where the dock depth lives
@@ -38,7 +40,7 @@ All provisional dock-depth values are in one place: `TOOL_POSITIONS` in `indx/in
 | Value | Where | Filled in by |
 |---|---|---|
 | `t0_x`…`t7_x`, `t*_dock_y` (front, tentative: X 55 + 42n, dock_y 5, provisional, A3 2026-11-27, confirmed at build stage 5b) | `indx.cfg` | the builder, phase 7: `CAL_SET_DOCK_Y` per tool, then `READ_DOCK_POSITION TOOL=n` (see note below) |
-| `clearance_y` 31 | `indx.cfg` | Highest measured `dock_y` + 26 (INDX refuses anything closer) |
+| `clearance_y` 35 (31 minimum + camera margin) | `indx.cfg` | Highest measured `dock_y` + 26 (INDX refuses anything closer) |
 | `tool_count` 8, `dock_dir` −1 | `indx.cfg` | the builder's fit test (tentative front choice) |
 | `docks_calibrated: False` | `indx.cfg` | Set True and `RESTART` after every dock is measured |
 | `probe_x/probe_y` 200,200 | `indx.cfg` + A7 `[bed_mesh]` | Bed centre once A3/A7 set the real XY travel |
@@ -51,11 +53,17 @@ All provisional dock-depth values are in one place: `TOOL_POSITIONS` in `indx/in
 **For the tentative front-dock layout, A7's `[stepper_y]` must change** (it is still set for rear docks: min/endstop 87, max 490, homes to the front):
 - `homing_positive_dir: true` (Y homes to the REAR, away from the docks), `position_endstop` = Y max.
 - `position_min` low enough for the head to reach `dock_y` ≈ 5, so `position_min` ≤ 0 (front hard stop ≈ Y −1; A3 2026-11-27; the earlier −3 estimate needed about −5).
-- QGL points and the mesh must keep the nozzle behind `clearance_y` (31). The Beacon sits behind the nozzle, so mesh_min Y is set in probe coordinates accordingly.
+- QGL points and the mesh must keep the nozzle behind `clearance_y` (35). The Beacon sits behind the nozzle, so mesh_min Y is set in probe coordinates accordingly.
 
 Tested 2026-11-24 in Kalico batch mode with A7's file changed this way (min −5, endstop/max 404, home to max): Y homes to the rear, and X homes right there without moving to `clearance_y`. The purge line and `PRINT_END` run.
 
 ## Notes for A10 (commissioning)
+
+- **Community leads checked 2026-11-27** (`build/research/2026-11-27_indx-on-voron24-builder-reports.md`, unverified). These change the procedure, not the config:
+  - Tension both belts evenly and finish QGL before measuring any dock. Re-measure the docks after any belt change, because dock_x depends on the belt path.
+  - If `CALIBRATE_DOCK_X` is used, hold the head against the dock until the XY motors energise. `READ_DOCK_POSITION` after `G28` avoids this, and is still the recommended way.
+  - "Flying gantry" (dock height drifting as Z moves) does not apply to this layout. The front dock rail mounts on the LDO front drive frames, which ride on the gantry, so the docks move with the head in Z. It would apply only if the docks were mounted to the frame.
+  - Check magnet polarity on every tool/dock pair before pressing the magnets in. Print the docks with 4+ perimeters and 25%+ infill. Keep the panels on for fast tool changes. (These were sent to the build thread.)
 
 - **Dock X:** use `READ_DOCK_POSITION` (option B in the wiki) after a normal `G28`. `CALIBRATE_DOCK_X` calls `INDX_DOCK_MEASURE`, which homes Y then X straight from the dock. It does use Kalico's `home_current`, but it has no 1 s pause between the two homes. If you use it, watch for a false X stall.
 - **First homing before the docks are measured:** put T0 on the head by hand, run `MANUAL_TOOL_SEAT TOOL=0`, then `G28`.
@@ -64,5 +72,5 @@ Tested 2026-11-24 in Kalico batch mode with A7's file changed this way (min −5
 
 ## Open questions for the builder
 
-1. **Tool map: FINAL** (confirmed 2026-11-24, via the slicer thread). 8 docks: T0–T4 0.4 CHT, T5 1.0 CHT, T6 0.4 standard (TPU), T7 0.25. If the builder's fit test shows 9 docks fit, T8 is the 0.6 CHT. For 9 docks: set `tool_count: 9`, add `variable_t8_x` / `variable_t8_dock_y`, and re-space every dock from the fit test (A3: 9 at 41 mm only fits on paper). The T8 macro already exists. T0 stays a 0.4 CHT, because every `G28` homes Z on T0.
+1. **Tool map: FINAL** (the builder confirmed 2026-11-24, via the slicer thread). 8 docks: T0–T4 0.4 CHT, T5 1.0 CHT, T6 0.4 standard (TPU), T7 0.25. If the builder's fit test shows 9 docks fit, T8 is the 0.6 CHT. For 9 docks: set `tool_count: 9`, add `variable_t8_x` / `variable_t8_dock_y`, and re-space every dock from the fit test (A3: 9 at 41 mm only fits on paper). The T8 macro already exists. T0 stays a 0.4 CHT, because every `G28` homes Z on T0.
 2. Dock layout: front picked tentatively, final after the builder's fit test. To go back to rear docks, use the OPTION A block and swap A7's Y homing back to the front.

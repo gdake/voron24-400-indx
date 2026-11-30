@@ -16,5 +16,5 @@ Report to the A3 thread. Print the brackets only after A3 confirms (ABS/ASA, 6 w
 3. Bolt the rail ends through the vertical slots with M6x12 BHCS and washers. Leave them loose.
 4. Fit 8 docks with the final spacing strips (2 printed), centred on the bed (X about 202).
 5. Set the rail height with the INDX dock calibration jig: the docked tool sits 2 mm above the held tool (INDX wiki, "Mount the Dock"). Then tighten.
-Hardware: 4x M3x40 SHCS, 2x M6x12 BHCS, 2x M6 washers, 2020 about 365 mm, 8 dock hardware kits (has 11).
+Hardware: 4x M3x40 SHCS, 2x M6x12 BHCS, 2x M6 washers, 2020 about 365 mm, 8 dock hardware kits (the builder has 11).
 Config afterwards: dock_dir -1; dock_y and t*_x are measured in commissioning (runbook).

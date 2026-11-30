@@ -18,7 +18,7 @@ This doc stops at "the host is ready and can see the boards".
 
 | Piece | Source | Notes |
 |---|---|---|
-| Raspberry Pi OS Lite 64-bit | Raspberry Pi Imager | No desktop. Kalico's docs warn desktop images can interfere with printer boards. confirmed: fresh Lite image + KIAUH. |
+| Raspberry Pi OS Lite 64-bit | Raspberry Pi Imager | No desktop. Kalico's docs warn desktop images can interfere with printer boards. the builder confirmed: fresh Lite image + KIAUH. |
 | KIAUH | github.com/dw-0/kiauh | Installer menu. Script 02 sets it to install Kalico instead of mainline Klipper. |
 | Kalico | github.com/KalicoCrew/kalico, branch `main` | INDX host module and INDX head firmware are **built in**. Nothing extra to install for INDX on the host. |
 | Moonraker + Mainsail | via KIAUH | Web UI at `http://voron400.local` |
@@ -38,14 +38,14 @@ This doc stops at "the host is ready and can see the boards".
    - If KIAUH or any add-on later complains about the OS version, re-image
      with **Raspberry Pi OS (Legacy, 64-bit) Lite** instead. That's the
      older Debian base that every Klipper tool has been tested on longest.
-4. Storage: the **microSD card** (confirmed). Use a 32 GB or larger
+4. Storage: the **microSD card** (the builder confirmed). Use a 32 GB or larger
    A1/A2-rated card from a known brand; cheap cards are the usual cause of a
    Klipper host corrupting itself.
 5. **Edit settings** (OS customisation), when Imager asks:
-   - Hostname: `voron400` (confirmed).
-   - Username `pi` (confirmed) and a password of the builder's choosing. Keep
+   - Hostname: `voron400` (the builder confirmed).
+   - Username `pi` (the builder confirmed) and a password of the builder's choosing. Keep
      the password even with SSH keys: `sudo` asks for it. The INDX wiki assumes `pi`.
-   - Wireless LAN: **WiFi** (confirmed). Enter the network name and
+   - Wireless LAN: **WiFi** (the builder confirmed). Enter the network name and
      password, and set your WiFi country. Script 01 turns WiFi power
      saving off, which avoids Mainsail dropouts.
    - Locale: the builder's time zone and keyboard layout.
@@ -53,11 +53,11 @@ This doc stops at "the host is ready and can see the boards".
      paste the builder's public key(s) into the box, one per line (each line starts
      with `ssh-ed25519` or `ssh-rsa`). Imager writes them to
      `/home/pi/.ssh/authorized_keys` on the card, so the first login needs no
-     password. Key for this build (2026-11-24), also in `config/authorized_keys`:
+     password. Key for this build (the builder, 2026-11-24), also in `config/authorized_keys`:
      ```
      ssh-ed25519 AAAA...your-public-key... you@example.com
      ```
-     - Imager has a button to fill in the key from `<your downloads folder>`
+     - Imager has a button to fill in the key from `<your folder>`
        if one exists on the PC you're imaging from.
      - Adding a key later, from each PC: `type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh pi@voron400.local "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`
        (PowerShell; needs a working login first).
@@ -237,7 +237,7 @@ Connections (A4 wiring plan §6). Mount: bottom front, in the front skirt.
 
 | From | To | Cable |
 |---|---|---|
-| Pi 5 **HDMI0** (micro-HDMI, next to USB-C power) | Screen HDMI (full-size) | micro-HDMI to HDMI (has one), 1.5 m or less |
+| Pi 5 **HDMI0** (micro-HDMI, next to USB-C power) | Screen HDMI (full-size) | micro-HDMI to HDMI (the builder has one), 1.5 m or less |
 | Pi 5 USB 3 port | Screen **TOUCH** | USB-A to micro-USB **data** cable (charge-only won't carry touch), 1.5 m or less |
 | RS-25-5 terminals | Screen **POWER** | micro-USB power pigtail (A4) |
 
@@ -290,7 +290,7 @@ KlipperScreen's screen timeout turns the display off when idle.
 
 ## Step 9: USB webcam with Crowsnest
 
-Camera: **Logitech C920 or C930e** for now (2026-11-24; he has several
+Camera: **Logitech C920 or C930e** for now (the builder, 2026-11-24; he has several
 and may swap). Both are standard USB UVC webcams that output MJPEG up to
 1920x1080 at 30 fps, so they work with Crowsnest on a Pi 5 with no driver.
 

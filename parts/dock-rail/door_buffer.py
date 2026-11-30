@@ -11,13 +11,13 @@ Printer coordinates (CAD hub, build/cad-model/notes/front-face-door-hardware.md)
   Z belt covers stick 0.4 mm proud at X -78..-32 / 436..482, Z -42..-35 -> relief on the back face.
 
 DEPTH: default 27. Final = 64 - m, m = straightedge on the front vertical faces to the nozzle at the front hard stop
-(measures, build stage 5b). Rail brackets use the same value.
+(the builder measures, build stage 5b). Rail brackets use the same value.
 
 Pieces (print front face DOWN, rib up, no supports; each fits a 256 mm bed):
   4 corner Ls (arms 180 along X, 210 along Z, +10 lap), 2 horizontal middles (top / bottom), 2 vertical middles.
   Joints are in-plane half-laps (outer/inner half of the strip width), 10 mm long, so nothing overhangs. Every piece has its own screws, so the frame is carried by the extrusions.
 Hardware: M3x10 SHCS + M3 hammerhead T-nut at each mount hole (24), M3 heat inserts: 6 hinge + 2 latch on the
-front face, 2 on the bottom underside for the 7in screen bracket (skirt thread) at X 160 / 245.
+front face (8 deep, with pockets for the stock hinge/latch slot keys), 2 optional on the bottom underside at X 160 / 245.
 """
 import cadquery as cq
 
@@ -30,7 +30,14 @@ XJ = (102.0, 302.0)                # horizontal joints (clear of latch 202 and s
 ZJ = (151.9, 361.9)                # vertical joints (clear of hinges -25 / 256.9 / 539)
 LAP = 10.0
 
-INSERT_D, INSERT_L = 4.0, 6.0
+INSERT_D, INSERT_L = 4.0, 6.0      # screen inserts (underside)
+HW_INSERT_L = 8.0                  # hinge/latch inserts: 8 deep so M3x8 (4 mm engagement) or M3x10 (6 mm) both fit
+# Stock printed door hardware keys (CAD hub, measured from the Voron STEP bodies 2026-11-27):
+#   door_hinge_x6: 2 keys 5.8 x 5.8 x 6.0 deep, centres +/-9.9 along the slot from the screw
+#   Door Latch:    2 keys 6.0 (across) x 12.4 (along) x 6.0 deep, centres +/-16.7 along the slot
+HINGE_KEY = (6.4, 6.4, 9.9)        # pocket across, along, centre offset
+LATCH_KEY = (6.4, 13.0, 16.7)
+KEY_DEPTH = 6.3
 HINGES = [(x, z) for x in (-68.0, 472.0) for z in (-25.0, 256.9, 539.0)]
 LATCHES = [(202.0, -48.0), (202.0, 562.0)]
 SCREEN_INSERTS = [160.0, 245.0]    # underside of bottom strip, at mid depth
@@ -87,11 +94,21 @@ def features(p, x0, x1, z0, z1):
                       .extrude(DEPTH + RIB_H + 1))
             p = p.cut(cq.Workplane("XZ", origin=(0, Y0 - SEAT, 0)).center(x, z).circle(CB_D / 2)
                       .extrude(DEPTH))
-    # hinge + latch heat inserts in the front face
-    for x, z in HINGES + LATCHES:
-        if inside(x, z):
-            p = p.cut(cq.Workplane("XZ", origin=(0, YF + INSERT_L, 0)).center(x, z).circle(INSERT_D / 2)
-                      .extrude(INSERT_L + 0.5))
+    # hinge + latch heat inserts in the front face, plus pockets for the hardware's slot keys
+    for pts, key, vertical in ((HINGES, HINGE_KEY, True), (LATCHES, LATCH_KEY, False)):
+        for x, z in pts:
+            if not inside(x, z):
+                continue
+            p = p.cut(cq.Workplane("XZ", origin=(0, YF + HW_INSERT_L, 0)).center(x, z).circle(INSERT_D / 2)
+                      .extrude(HW_INSERT_L + 0.5))
+            across, along, off = key
+            for sgn in (-1, 1):
+                if vertical:      # hinges on the verticals: slot runs along Z
+                    p = p.cut(box(x - across / 2, x + across / 2, z + sgn * off - along / 2, z + sgn * off + along / 2,
+                                  YF - 0.1, YF + KEY_DEPTH))
+                else:             # latches on the top/bottom strips: slot runs along X
+                    p = p.cut(box(x + sgn * off - along / 2, x + sgn * off + along / 2, z - across / 2, z + across / 2,
+                                  YF - 0.1, YF + KEY_DEPTH))
     # screen-bracket inserts in the bottom underside
     for x in SCREEN_INSERTS:
         if inside(x, ZB + 1):

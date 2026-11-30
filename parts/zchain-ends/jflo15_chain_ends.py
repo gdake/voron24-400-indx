@@ -3,7 +3,7 @@ the builder has no JFLO end brackets, so these replace them. Each end bolts flat
 with two M5 bolts + T-nuts (spaced along the slot), and the chain clips on.
   female end: takes the chain's PIN end (side plates with 6.15 mm holes)
   male end:   takes the chain's HOLE end (6 mm pins on the outside of its side plates)
-Link data (calipers, 2026-11-24): pin 5.99, hole 6.08, pin-end outer width 19.10-19.18,
+Link data (the builder, calipers, 2026-11-24): pin 5.99, hole 6.08, pin-end outer width 19.10-19.18,
 hole-end inner width 19.25, side plates 2.0 (hole end) / 1.85 (pin end), link outer 23.5 W x ~20 H.
 Run: python jflo15_chain_ends.py -> STEP + STL. Print in ASA/ABS/PETG, flange flat on the bed.
 """

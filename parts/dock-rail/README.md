@@ -16,8 +16,8 @@ Open question for the end brackets: the rail must sit between the LDO front driv
 
 ## Front rail end bracket v1 (2026-11-27)
 Based on the LDO CAD and the builder's photo of his frames.
-- Clamps on top of each LDO front frame's upper plate, under the two flush countersunk screws at the frame's inner corners. In the CAD those are M3x32 FHCS that go through the idler shim pin into the front motor. Swap each for an M3x40 SHCS (common Voron size; M3x40 SHCS is not standard). The bracket has 8 mm screw bosses, so the screw reaches as deep into the motor as the stock M3x32 (measured: 3 mm engaged, hole bottom 36 mm below the plate top).
-- A leg drops just inboard of the plate edge, 9 mm in from it, to clear the belt wrapping the inner idlers. The 2020 rail END bolts to it with one M6 into the rail end tap (taps his 2020 M6). A vertical slot gives +/-10 mm of dock height (INDX needs the docked tool 2 mm above the held one; set it with the jig).
+- Clamps on top of each LDO front frame's upper plate, under the two flush countersunk screws at the frame's inner corners. In the CAD those are M3x32 FHCS that go through the idler shim pin into the front motor. Swap each for an M3x40 SHCS (common Voron size; M3x40 SHCS is not standard). The bracket has 8 mm screw bosses, so the screw reaches as deep into the motor as the stock M3x32 (the builder measured: 3 mm engaged, hole bottom 36 mm below the plate top).
+- A leg drops just inboard of the plate edge, 9 mm in from it, to clear the belt wrapping the inner idlers. The 2020 rail END bolts to it with one M6 into the rail end tap (the builder taps his 2020 M6). A vertical slot gives +/-10 mm of dock height (INDX needs the docked tool 2 mm above the held one; set it with the jig).
 - Rail: 2020, about 365 mm between the legs on a 400 (measure after the brackets are on). Both ends tapped M6. 8 docks at 42 mm fill X 41.5..362.5, about 22 mm spare each side.
 - Hardware per side: 2x M3x40 SHCS (replacing the M3x32), 1x M6x12 BHCS + washer.
 

@@ -26,7 +26,7 @@ FAN6 and FAN7 are always on and stay spare.
 
 **Fans only need to match voltage within one port**, because each port has its own jumper. Mixing 12V and 24V across ports is fine.
 
-**The 6-inch house duct fan is out of scope (2026-11-24).** The printer's exhaust logic ignores it. Later, the builder plans his own controller (Arduino or similar) that combines demand signals from all the printers and the spray booth to switch the house fan, and maybe set its speed. When that happens, this printer only outputs **on or off: "I want the house fan"**. Reserved pin: **PG10** (STOP2 header, free), as `[output_pin house_fan_demand]`, 3.3V logic, high = on. The EXHAUST macro sets it on for print and purge modes and off for protect. Feed it through an opto-isolator at the builder's controller. Keep that signal low-voltage and isolated from the house fan's mains side. Nothing is needed now.
+**The 6-inch house duct fan is out of scope (the builder, 2026-11-24).** The printer's exhaust logic ignores it. Later, the builder plans his own controller (Arduino or similar) that combines demand signals from all the printers and the spray booth to switch the house fan, and maybe set its speed. When that happens, this printer only outputs **on or off: "I want the house fan"**. Reserved pin: **PG10** (STOP2 header, free), as `[output_pin house_fan_demand]`, 3.3V logic, high = on. The EXHAUST macro sets it on for print and purge modes and off for protect. Feed it through an opto-isolator at the builder's controller. Keep that signal low-voltage and isolated from the house fan's mains side. Nothing is needed now.
 
 ---
 
@@ -76,7 +76,7 @@ Use two of the builder's three GDSTIME 6020 24V fans, and keep the third as a sp
 The four TMC5160T Pro modules at 52–54V are the hottest parts in the bay. the builder already has a **printed duct that sits over the Octopus with a large (~120 mm) fan blowing onto the drivers**. Use it as is. It replaces the 2-fan bracket from draft 1.
 
 - **Check before final assembly:** the 5160T Pro modules with their heatsinks are taller than stock drivers. Fit the duct with the drivers installed and make sure it clears the heatsinks with a few mm of air gap, and that the duct outlets sit over MOTOR0–1 and MOTOR6–7 (the 5160T pairs at the ends of the row).
-- **Port:** FAN5 (PD15), as `[controller_fan drivers]`. It's tied to the steppers, not to the bay thermistor, because the drivers heat up the moment the motors are energised, before the bay air warms. **The duct fan is 12V (2026-11-24): FAN5 jumper = 12V.**
+- **Port:** FAN5 (PD15), as `[controller_fan drivers]`. It's tied to the steppers, not to the bay thermistor, because the drivers heat up the moment the motors are energised, before the bay air warms. **The duct fan is 12V (the builder, 2026-11-24): FAN5 jumper = 12V.**
 - Airflow: the duct fan pulls bay air in and blows it down through the drivers. The skirt cross-flow (§3a) then carries that warm air past the SSR and out.
 
 ```ini
@@ -364,3 +364,89 @@ Still open:
 - Kalico Config_Reference (`build-docs/06`): `controller_fan`, `temperature_fan`, `tachometer_pin`.
 - Nevermore StealthMax V2 README: https://github.com/nevermore3d/Stealthmax_V2 (via mirror), and onetwo3d article 2025-05-08: https://www.onetwo3d.co.uk/2025/05/08/nevermore-stealthmax-v2-the-ultimate-filtration-solution-for-your-3d-printer
 - Bed fans: https://www.printables.com/model/575784-simple-voron-24-bed-fans ; https://www.printables.com/model/1131827-voron-24-server-bed-fan ; https://forum.vorondesign.com/threads/max-bed-power-limit-with-under-bed-fans-urban-legend.2177 ; https://forum.vorondesign.com/threads/new-bed-fans-smart-monitoring-control-system.1482
+
+---
+
+## 10. CPAP hose joints (2026-11-27)
+
+- the builder's hose: about 19 mm OD over the wire reinforcement. The end cuffs are 29.6 mm OD, rubbery.
+  Cuff ID is about 22 mm tapering to 21 mm, 51.5 mm long: a standard 22 mm CPAP cuff. Fallback if the builder would rather keep the cuffs: print 22 mm OD x 40 mm spigot sleeves that slip over the 15 mm spigots.
+- Both ends connect to bare **15.0 mm OD spigots, about 20 mm long** (measured from the STLs): the INDX CPAP duct top manifold (`INDX_CPAP_Duct_Top.stl`) and BTT's blower hose adaptor in the `Voron-Exhaust-UTK-without-fan` hood. Neither takes a cuff.
+- **Plan: cut both cuffs off.** Cut square between wire turns, push 15–20 mm of bare hose onto each spigot, and secure with a zip tie or a small clamp. Umbilical openings then need about 21 mm, or about 23 mm at a clamp.
+- **Bare hose ID: 15 mm nominal (the builder, 2026-11-27).** Slimline hose, fits the spigots directly. Build step sent to the build thread.
+- Routed to: the builder's to-do thread and the CAD thread (2026-11-27).
+
+## 11. Exhaust port placement in the CAD model (2026-11-27)
+
+- Top right of the back panel. **Box centred at X 378 (X 311..445), bottom at Z ≈ 359**, top tabs Z 512..572 over the top rear extrusion, collar top at Z ≈ 562 (frame top 571.9). Coordinates are in the CAD hub's printer frame.
+- Clears the BTT hood (X 124.6..279.4) by about 31 mm, the top-right corner panel clip (X 447..482, Z 537..572), and the Pi + Link enclosure (top-left rear, X −78..27). The umbilical will anchor left of centre.
+- **Open (asked the builder):** can the duct rise past the shelf behind the printer? If not, the collar turns sideways and the duct runs along the back.
+- **Rack (the builder, 2026-11-27):** the printer is about 722 mm tall with the top panel, and the fixed beam above is at 724 mm, leaving about 2 mm. The shelf is wire with 2-inch spacing, so a 4-inch duct can't pass through it. The BTT hood mounts inside the chamber at the top of the back panel, as stock, so it adds no height (CAD thread to confirm). **Variant B side-exit port** is modelled for the case where the duct can't rise behind the printer: placement box X 311..445, bottom Z ≈ 376, collar centre Z ≈ 444, pointing +X past the frame edge.
+
+## 12. Rack change (2026-11-27): exhaust and CPAP leave the back
+
+- The printer body is about 608 mm deep on a 610 mm shelf, so nothing fits behind it. The shelf is shared with a Qidi Plus4, a P1S and maybe a Voron 2.4 250. The plan to run the vent over the printers is dropped.
+- **Exhaust: on hold** until the builder places the printer in the row. On the end of the run, the port goes on the end side panel (upper rear, about 35 mm off the corner clips), with about 115 mm of side room plus the duct. Otherwise the duct goes over the top shelf; the builder will work that out from the shelf CAD. The port models (collar up, or side exit) fit any panel.
+- **CPAP hood can't stay on the back** (it sticks out about 70 mm). It draws chamber air through an intake filter inside the chamber. Options put to the builder: (1) **electronics bay under the deck (recommended)**: room air, quiet, short leads, hose up through a deck grommet; (2) inside the chamber at the top rear, which needs a gantry clearance check and a temperature rating check; (3) side panel next to the exhaust, only if the printer is on the end. CAD thread is fit-checking (1) and (2). Blower envelope about 124 x 124 x 38, driver 40 x 91 x 17.
+- **CAD fit check (2026-11-27):** option 1 fits, lying flat at the bay rear centre (about X 140..264, Y 376..500), with about 82 mm of clear height. The driver board fits beside it, partly in the rear skirt-fan stream. The hose grommet goes at about Y 490, with a 37 mm vertical band up to the umbilical anchor. Still to confirm: the real bay layout (the wiring thread) has the rear centre free. Option 2 is tight (about 20 mm clear of the head at max Y) and clashes with the umbilical anchor at the top rear centre.
+- **Wiring thread (2026-11-27):** the rear centre of the bay is free in its plan. PSUs and mains run along the right side, the Octopus sits left, and the Pi moves outside the left rear. Notes: keep the blower away from the bed mains run and the LOP board. Bay air behind the drivers can reach 40–50°C, so give the blower **its own intake**: a short printed duct from a skirt grille, or place it on the inlet (left, Octopus) side upstream of the drivers. The deck grommet must clear the rear Z belt and motor. Leads shorten to about 0.3 m, with no extension.
+- **Side-panel constraint (CAD, 2026-11-27):** the gantry Y extrusions and the rear AWD drive sweep right against the inner face of the side panels (right side X 462..482, Z about −22..540). On a side panel, **nothing may stand proud inside**: no clamp ring, no nuts or screw heads beyond about 1 mm. The side version of the port will therefore carry the fan on bosses inside the box (fan screwed to the box, not through the panel) and hang from brackets on the side slots of the rear vertical and the top extrusion. The panel only gets the air hole plus a foam seal. I'll redesign it once the builder picks the printer's position. The CPAP hose band behind the head (Y 467..502) is unaffected.
+
+## 13. Rack change 2 (2026-11-27 evening): Voron on the LEFT end
+
+the builder moved the Voron 400 to the LEFT end of the row, because all exhaust must leave the rack on the RIGHT, and the P1S and Qidi Plus4 ducts run behind those (shallower) printers to the right. The Voron fills the shelf depth (608 on 610), so nothing can pass behind it.
+
+Consequences:
+- The right-side port (section 12, side port v2) is dropped as the plan. Its right side faces the next printer, and the gantry rule bans side exits below the top anyway. Keep the v2 files for reference.
+- The Voron's exhaust has to start at its top or its bottom and then run right to join the shared run behind the P1S/Qidi.
+
+Route options:
+- A (recommended): top-panel exit at the right-rear of the top panel, a low hood turning +X, then a flat rectangular duct (for example 2.25 x 10 in or 3.25 x 8 in, about the same flow as 4 in round) running right over the neighbouring printer's top or along the rear-top corner, dropping into the shared run behind the P1S/Qidi. Hot air already rises to the top, and the duct stays out of the gantry and bay. Needs: clearance from the Voron top panel to the shelf above, and the gap between the Voron and the next printer.
+- B: bottom exit: a sealed duct from a deck hole at the right rear, through the bay, out the right skirt (67 mm tall, so a flat duct only), then behind the next printer. It avoids the shelf, but it exhausts from the bottom (worse for heat), fights the bay layout (CPAP, PSUs, inlet) and the skirt height limit.
+- C: a duct over the top of the shelf above (through-hole in the shelf). Only if A has no room.
+
+Waiting on the builder: (1) top panel to shelf underside clearance, (2) gap behind the P1S/Qidi and where their duct runs, (3) gap between the Voron and the next printer.
+CPAP in the bay is unchanged.
+
+### 13.1 Top clearance (coordinator, 2026-11-27)
+About 90 mm from the frame top to the wire deck underside, about 82 mm above the top panel. Still unknown: how far the deck's support channels hang down.
+Fit check for route A: the Noctua lies flat on the top panel over the hole (25 mm), with a 15 mm plenum and 3 mm walls above it, for about 45-50 mm overall. The outlet is a flat rectangle of about 40 x 200 mm (8000 mm2, close to a 4 in round's 7850 mm2), turning +X. That leaves about 30 mm of margin under the deck, enough if the support channels hang down less than about 25 mm. A ready-made 2.25 in duct (57 mm) would only fit with about 25 mm spare, so a printed or thin-sheet flat duct is the better choice over the neighbouring printer.
+
+### 13.2 CAD ruling (2026-11-27): right side panel is allowed, so the recommendation changes to route D
+CAD says a flush hole in the right side panel is fine on these conditions: nothing proud of the inner face (countersunk heads at or below flush), a flush perforated grille or mesh across the 116 mm hole level with the inner face, and a broken hole edge. Allowed zone: Y -18..482, Z 0..530. Keep clear of the corner clips (35 mm), the top midspan clip (Y 224..260, Z 537..572) and the vertical midspan clips (Z ~240..275 near Y -38..-3 and Y 467..502). the builder should straightedge-check that the gantry ends don't rub the panel plane. CAD advises against the top panel: the duct would cross the deck channels, and the support channel depth is unknown. If the top is ever needed, the zone is X 330..450, Y 300..480.
+
+Route D (recommended now): port high on the RIGHT side panel (Z ~380..520, Y toward the rear), feeding a LOW-PROFILE hood that turns REARWARD (+Y) instead of sticking straight out. The fan lies against the panel (5 mm plate + 25 mm fan + 15 mm plenum + 3 mm wall, so about 50 mm proud). A flat outlet, about 40 x 200 mm, runs back along the side panel to the rear corner and then into the shared run behind the next printer (P1S/Qidi are shallower, so the duct runs behind them to the right exit).
+Needs: at least ~60-65 mm between the Voron's right side panel and the next printer, and that the shared run behind the next printer starts at the Voron's right-rear corner. Side port v2 must get the flush grille, and the hood changes from a straight-out collar to a rear-turning flat outlet (to redo once the builder gives the gap).
+
+### 13.3 Top-panel fallback zone (CAD, 2026-11-27)
+Allowed right-rear zone: X 310..442, Y 280..482. A 116 mm round hole fits centred at about X 380, Y 410. A 60 x 250 rectangle fits front to back at X 350..410, Y 230..480. Inside the chamber nothing is affected (gantry top ~Z 540, top extrusions 551.9). The hood would have ~82 mm under the wire, minus the unmeasured channel depth. Fallback only; route D (side) is primary.
+
+### 13.4 Rack layout v2 and side port v3 (2026-11-27)
+Rack (drybox thread): Pi box 60, Voron 575 W x 608 D, 65 mm hood zone, Qidi Plus4, P1S. About 91 mm in total from the Voron to the Qidi. 123 mm free behind the Qidi and 221 mm behind the P1S. The shared 4 in run starts at the Voron's right-rear corner, along the wall.
+Side port v3 (files in exhaust-port/side-v3/):
+- A panel plate: 160 (along the panel) x 192 (tall) x 5 mm. Flush 1.6 mm grille across the 116 mm hole (12 mm grid, 2 mm bars), facing the panel. 4 fan M4 inserts, 4 M4 inserts for countersunk screws from inside the chamber (flush), 8 M3 inserts for the hood.
+- B hood: 55 mm proud of the panel, with a cavity over the fan and a flat rearward outlet 49 x 170 mm inside (8330 mm2, about the area of a 4 in round duct), with an 8 mm slip lip. The front wall has the fan lead exit.
+- Placement (proposed): fan centre at printer Y 380, Z 420 on the right side panel. Plate Y 300..460, Z 324..516; the hood outlet ends at printer Y ~493. Inside CAD's allowed zone (Y -18..482 for the hole/plate, Z 0..530), clear of the midspan clips.
+- Next part (after CAD gives the Voron's rear-plane Y): a rear elbow/transition, flat 49x170 to 4 in round, turning +X into the space behind the Qidi.
+- The power inlet (right-rear skirt, Z ~-90) is at a different height from the hood (Z 324..516), so both share the same gap.
+
+### 13.5 Side port v3 rev B (2026-11-27): integrated elbow + 4 in collar
+CAD placed v3 (plate X 485..490, assuming a 3 mm panel). Rear limits: frame and skirts at Y 522, back panel 525, rear clips 532 (the plane the shelf sees). There's no room for a separate elbow behind Y 493, so the hood now ends at printer Y 522 with a closed rear wall. A 100 OD / 94 ID x 50 mm collar on its outer face points +X, centred at printer Y 470, Z 420. The collar spans Y 420..520 and X 540..590, so it sits in the space behind the Qidi (assuming the Qidi is flush to the front, its rear is at about Y 411), and the 4 in duct runs right along the wall from there. Geometry is now mirrored, so the local frame is right-handed (local -X = printer rear).
+Build note: the panel hole edge on the chamber side must be chamfered or rounded so nothing on the gantry can catch it (the grille sits outside, on the plate).
+Rack v7 check (drybox thread): Qidi rear at printer Y 411, which leaves 9 mm in front of the collar's front edge (Y 420). The Qidi must stay flush to the front. Gap from the Voron side to the Qidi is ~173 mm, enough for the 105 mm collar. The shared 4 in run is drawn at Z 420 along the wall to the right end.
+Open for the builder: review side port v3 rev B, his side panel thickness (3 mm assumed), and the straightedge check of the gantry ends.
+Rev C (2026-11-27): collar moved back 10 mm, now centred at printer Y 480 (spans Y 430..530), and the hood rear wall extended to Y 532 (the rear clip plane). That gives ~19 mm in front of the collar to the Qidi's rear plane (Y 411), less a clamp. the builder should still check what sticks out of the Qidi's left rear (sockets, spool holder, filter).
+the builder 2026-11-27: side panels will be 3 mm (not ordered yet), which matches the placement. The Qidi sits flush to the front and can overhang slightly if needed (feet on the shelf), so if anything on the Qidi's back reaches the collar, slide the Qidi forward. Still open: the builder's review of side port v3 rev C.
+Placement update (CAD Fusion check): the right panel stack is 3 mm foam + 3 mm acrylic, so the plate sits at printer X 488 (485 without foam). The hood reaches X 543 and the collar X 593, about 12 mm inside the 65 mm hood zone.
+
+### 13.6 Approved (the builder 2026-11-27 evening)
+the builder approved side port v3 rev C and heat-set inserts. Final tweak: all inserts are standard Voron M3x5x4 (16), because 5 mm is too thin for M4 inserts. Fan M3x30 + washer, panel M3x10 FHCS from inside, hood M3x8. Hardware, cutouts and assembly are in exhaust-port/side-v3/README.md. The older exhaust parts (back-panel port + clamp ring, SIDE_EXIT, side v2) are retired.
+Stack update (the builder): 3 mm ACM sides on 1.5 mm foam tape (clip gap 4.1-4.2). Plate face at X 486.2 (CAD). Panel screws are now M3x8 FHCS.
+
+### 13.7 Rev D: built-in backdraft damper (2026-11-27 evening, from the house duct thread)
+A gravity flap in the hood's collar, hinged at the top on a 1.75 mm filament pin through the collar wall. It closes against a D-shaped seat (r42 cut at Z+33, ~5200 mm2) and opens to ~45 degrees under flow (checked for clearance in CAD at 0-44 degrees). New part C (flap, ~10 g). The hood changed (seat + pin holes); the plate is unchanged. The butterfly valve for flow control is in the house duct (duct thread). The damper only stops reverse flow.
+Rev D2 (2026-11-27): the collar now matches the house duct thread's 4in male spigot standard (OD 105.3 to 101.8, 37 long, ID 94). There's no stop bead, because the hood wall is the stop and a bead would pass the Y 532 rear limit. Collar centre moved to Y 479. Tip at printer X 578.2. The flap reaches X ~601 when open (44 degrees), so the duct thread's butterfly shaft must sit at least ~75 mm past the collar tip (X >= ~653).
+
+## 14. CPAP in the bay + rigid hose riser (2026-11-28)
+The CAD thread routed the hose from the bay (deck hole at X 157, Y 481.45) straight up the rear band, inside the gantry footprint, to the umbilical anchor (Z ~540). Only ~2-4 mm of clearance, so the hose is sleeved in a 1 in OD thin-wall aluminium tube (588 mm long), fixed in a printed deck socket and a printed clamp on the rear top 2020. Clearances over full travel: ~3.85 mm to the X beam and the rear gantry extrusion. The blower draws bay air. Full steps in cpap-bay/README.md.
+2026-11-28 update: the builder chose the printed riser (CAD thread, cpap-riser/printed). The aluminium tube is dropped. I designed the blower mount: a cradle on the rear bottom 2020 plus an outlet elbow to the riser axis, in cpap-bay/. Real blower size from BTT's STEP: 70 mm round x 38 mm, 79 mm with the outlet spigot. The earlier "124 x 124" was a bad bounding box.

@@ -11,8 +11,8 @@ PRINTERS = {8: "Voron 2.4 400 INDX 8T", 9: "Voron 2.4 400 INDX 9T"}
 COND_ANY = 'printer_notes=~/.*Bondtech INDX.*/'
 COND_9T = 'printer_notes=~/.*Bondtech INDX, 9 docked tools.*/'
 
-# ---- Tool map (to confirm) -----------------------------------------
-# FINAL tool order (2026-11-24). Tool numbers stay the same whether 8 or 9 docks fit, so filament/tool assignments never shift.
+# ---- Tool map (the builder to confirm) -----------------------------------------
+# FINAL tool order (the builder, 2026-11-24). Tool numbers stay the same whether 8 or 9 docks fit, so filament/tool assignments never shift.
 TOOLS = [  # (Tn, nozzle, label, colour, min_layer, max_layer)
     (0, 0.4,  "0.4 CHT",          "#E6194B", 0.08, 0.28),
     (1, 0.4,  "0.4 CHT",          "#3CB44B", 0.08, 0.28),
@@ -227,6 +227,7 @@ FILAMENTS = [
     "Generic PC @System", "Generic PA @System", "Generic TPU @System",
 ]
 CAP = 300
+BED_CAP = 120  # bed thermal fuse is 150C (the builder, 2026-11-28); heater_bed max 120C
 filaments = []
 for base in FILAMENTS:
     r = resolved(base)
@@ -256,6 +257,10 @@ for base in FILAMENTS:
         "chamber_temperature": [str(CHAMBER.get(ftype, 0))],
         "activate_chamber_temp_control": ["0"],  # no chamber heater; PRINT_START soaks to CHAMBER=
     }
+    for k, v in r.items():
+        if k.endswith(("plate_temp", "plate_temp_initial_layer")) and isinstance(v, list) \
+                and any(int(float(x)) > BED_CAP for x in v):
+            f[k] = [str(min(int(float(x)), BED_CAP)) for x in v]
     if "filament_id" in lib[base]:
         f["filament_id"] = lib[base]["filament_id"]
     filaments.append(f)

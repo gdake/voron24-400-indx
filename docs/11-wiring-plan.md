@@ -42,7 +42,8 @@ IEC inlet (switched + fused) ── L ──┬── LRS-350-24  L
 - Split L and N with Wago 221 lever connectors on the deck. The Voron STLs include `wago_221-415_mount_3by5`.
 - Wire gauge: at least 18 AWG for mains. Use 16 AWG for the bed circuit if the bed draws more than about 8 A (for example, a 1000 W bed on 120V).
 - Inlet fuse: PLACEHOLDER until the bed wattage and mains voltage are known. It has to cover the bed plus about 700 W of DC load.
-- Use a 3-pin Micro-Fit/MLX connector at the bed (L, N, PE) so the bed can come off without unscrewing the SSR (Voron docs).
+- **Bed connection (the builder's plan, 2026-11-28):** no separate plug. The switched heater leg goes straight to **SSR LOAD 2 with a ring lug** (the 150°C thermal fuse stays in that leg on the bed side). The other heater leg goes into the **N distribution Wago with a ferrule**, and the 16 AWG bed ground into the **PE Wago with a ferrule**. The Wagos act as the disconnect. Mount the Wagos on the DIN rail with the builder's community DIN-mount prints, or Wago's 221-500 carrier.
+- **the builder's bed lead set (2026-11-28), all leaving the back of the bed:** 2x 18 AWG heater leads (8.3 A is fine on 18 AWG over this short run), the fine thermistor pair (Keenovo NTC, 20–26 AWG), and a 16 AWG bed ground. They share one small hole in the coroplast deck by the rear frame (spot set by the CAD bay layout, clear of the Z-chain mount and the CPAP grommet). Below the deck they split: heater and ground go right to the SSR/thermal fuse and the PE Wago, and TB goes left to the Octopus in the thermistor lane. Mains-frequency heater current next to the thermistor pair for a short run is harmless (the thermistor is read slowly and filtered). The real noise source is the 54V motor bundles, so keep TB at least 50 mm from those.
 
 ### Bed SSR and thermal fuse
 
@@ -130,7 +131,7 @@ Other INDX wiring rules:
 - **A. Into the INDX head's USB port** (Bondtech lists Beacon as a supported accessory). There's no extra cable in the umbilical, and its traffic shares the Link Board's 12 Mbps link. **The head's D+ and D− labels are swapped, so wire by function.** It needs a USB-C-to-5-pin pigtail made with the crimp kit.
 - **B. Beacon's own USB cable to the Pi.** This is a separate cable through the chain or umbilical, outside the 2 m INDX budget (normal USB limits apply). It's simpler and has no custom pigtail.
 
-**Planned direction (2026-11-24): explore A.** It is not final until it has been tested on the machine. B stays the fallback. the builder also wants a USB webcam, and with A the webcam takes the Pi's fourth USB port. If A doesn't work out, the webcam needs a powered hub.
+**Planned direction (the builder, 2026-11-24): explore A.** It is not final until it has been tested on the machine. B stays the fallback. the builder also wants a USB webcam, and with A the webcam takes the Pi's fourth USB port. If A doesn't work out, the webcam needs a powered hub.
 
 **Pi 5 USB ports (4 total), planned:** Octopus, INDX Link Board, screen TOUCH, USB webcam. That only works with Beacon on the INDX head's USB port (option A, the builder's planned direction). If Beacon has to fall back to its own cable (B), a powered USB hub is needed. Screen power doesn't take a port because it comes from the RS-25-5.
 
@@ -139,7 +140,9 @@ Other INDX wiring rules:
 ## 7. CPAP (BTT/BIQU Universal Turbo Kit WS7040-24-V200)
 
 - Power: LRS-350 24V → adapter board (20 AWG, 1 m included). Signal: Octopus FAN0 (PA8) → adapter board (XH2.54, 1 m included). The adapter accepts a 3.3–24V PWM signal.
-- **Location (A13, 2026-11-24): the stock exhaust-hood spot, top rear centre of the back panel, using BTT's `Voron-Exhaust-UTK-without-fan` hood.** The stock 60 mm exhaust fan is dropped. The new 4-inch exhaust gets its own hole in the back panel (A13 §5). The 1 m leads won't reach the bay under the deck, so extend both to about 1.5 m (20 AWG power, 2-wire signal).
+- **Location (the builder 2026-11-27; CAD/A13 v24 2026-11-28): the blower sits in the electronics bay under the deck.** The hose rises through a deck grommet at printer X ~157, Y ~481 inside a **printed CPAP riser** (the builder's choice), which ends in a printed split elbow bolted under the top rear extrusion at X 157 (elbow body X 143..171, Y 456..521). The hose leaves the elbow's bell mouth pointing forward at Z 552 (mouth face Y 456.45) and runs on in the umbilical. The riser sits inside the gantry footprint with about 4 mm clearance each side, so it must be plumb. Details: `build/A13/cpap-riser/printed/README.md`. With the blower in the bay, the included 1 m power and signal leads should reach the LRS and FAN0 without extension; check at fit-up and extend with 20 AWG only if short.
+- **Link Cable final approach (CAD v24):** along the rear band at about Y 486, Z 552; turn forward just left of the elbow with R30 or more, starting about X 109; lay it on the elbow's left-half tab (X 131.5..143.4, Y 460.5..469.5, top Z 550) and zip-tie it there (this is the strain relief); then forward with the hose in the umbilical. Adds ~20 mm, so Link used ~1.16 m.
+- **Keep the rear band clear for the hose:** the AWD rear motor leads coming off the Z chain run on top of or behind the rear gantry extrusion (printer Y ≥ 498), never hanging down into the band. That keeps them ≥12 mm from the hose. Same for the stock rear wiring bundle: tie it up to the gantry, not loose behind it.
 - No tachometer goes back to the Octopus, so the blower's adapter tach pin stays unconnected.
 
 ---
@@ -181,8 +184,8 @@ Other INDX wiring rules:
 | 1 | Electronics under the deck, Voron style. the builder can build a dedicated enclosure if needed. | Standard bay. **Recommended:** a cover or enclosure over the LOP-600, because it's open-frame with live mains on the board. The other parts are fine as Voron does them. |
 | 2 | Umbilical | See §5. Fits the 2 m rule only just (below). |
 | 3 | INDX Link Cable is **178 cm** | That leaves **22 cm or less for the Pi → Link Board USB cable**. Mount the Link Board right next to the Pi in the bay and use a short (about 15–20 cm) USB-C to USB-A data cable. **Don't get a longer Link Cable.** It would break the 2 m rule. If 178 cm can't reach the head via bay → rear frame → umbilical, the fix is to move the Pi and Link Board higher on the rear, not a longer cable. Check this with a string along the real route once the frame is up. |
-| 4 | Keenovo 400x400, **1000 W, 120V AC**. Thermistor: **NTC 100K, Beta 3950** (Keenovo page). Separate thermal fuse (owns it, rating to confirm). | `[heater_bed]` sensor_type **Generic 3950**, sensor_pin PF3. 1000 W ÷ 120V = **8.3 A**. Bed circuit wiring: 16 AWG. Keenovo leads: white = heater, red = thermistor. Bond the bed plate to PE (Keenovo gives no ground instructions, so this follows the Voron rule). Thermal fuse: **150°C** (decided; installed per the build thread). The bed's temperature comes from the Keenovo heater's built-in NTC only. |
-| 5 | **Omron G3NA-210B-UTU** (genuine, confirmed by photo): 24–240 VAC 10 A load, 5–24 VDC input. Finned black DIN-rail heatsink. | Correct part. -UTU is the UL/CSA-marked version of the G3NA-210B, with the same 5–24 VDC input. 8.3 A is 83% of its 10 A rating, and that rating assumes Omron's heatsink (Y92B-N50) at 40°C ambient or less. **Start at `max_power: 0.8`** (A10 runbook, because the heatsink's rating is unknown). **Raise to 1.0** after the soak test passes, on these conditions: (a) the heatsink is a Y92B-N50 or equivalent (**check for markings**, since the photo can't show its thermal rating); (b) thermal paste or pad between the SSR and the heatsink; (c) fins vertical and in the bay fan's airflow. Commissioning check: after a 30-minute soak at 120°C, the heatsink should be warm but touchable (under about 60–70°C). Optional: put a spare thermistor on the heatsink (T3, PF7) as a `temperature_sensor ssr_heatsink`. If it runs hot, stay at 0.8 and improve the airflow. |
+| 4 | Keenovo 400x400, **1000 W, 120V AC**. Thermistor: **NTC 100K, Beta 3950** (Keenovo page). Separate thermal fuse (the builder owns it, rating to confirm). | `[heater_bed]` sensor_type **Generic 3950**, sensor_pin PF3. 1000 W ÷ 120V = **8.3 A**. Bed circuit wiring: 16 AWG. Keenovo leads: white = heater, red = thermistor. Bond the bed plate to PE (Keenovo gives no ground instructions, so this follows the Voron rule). Thermal fuse: **150°C** (decided; installed per the build thread). The bed's temperature comes from the Keenovo heater's built-in NTC only. |
+| 5 | **Omron G3NA-210B-UTU** (genuine, confirmed by photo): 24–240 VAC 10 A load, 5–24 VDC input. Finned black DIN-rail heatsink. | Correct part. -UTU is the UL/CSA-marked version of the G3NA-210B, with the same 5–24 VDC input. 8.3 A is 83% of its 10 A rating, and that rating assumes Omron's heatsink (Y92B-N50) at 40°C ambient or less. **Start at `max_power: 0.8`** (A10 runbook, because the heatsink's rating is unknown). **Raise to 1.0** after the soak test passes, on these conditions: (a) the heatsink is a Y92B-N50 or equivalent (**check for markings**, since the photo can't show its thermal rating); (b) thermal paste or pad between the SSR and the heatsink; (c) heatsink **snapped onto the bay DIN rail** (built-in 35 mm channel, the builder 2026-11-27), with fins along the rail in the skirt-fan cross-flow. Commissioning check: after a 30-minute soak at 120°C, the heatsink should be warm but touchable (under about 60–70°C). Optional: put a spare thermistor on the heatsink (T3, PF7) as a `temperature_sensor ssr_heatsink`. If it runs hot, stay at 0.8 and improve the airflow. |
 | 6 | Has many 40–140 mm PC fans, asks for choices | See "Fan choices" below. |
 | 7 | Screen answered (ZC070I-C, bottom front) | §6 |
 | 8 | Beacon on the INDX head's USB port: yes | §6 option A. The webcam takes the 4th Pi port. |
@@ -217,8 +220,8 @@ the builder owns all three. They're 100K NTC Beta 3950, so Klipper `sensor_type:
 
 | Sensor | Octopus | Where | Route and lead length to cut* |
 |---|---|---|---|
-| Chamber top | **T0, PF4** | High at the rear, about level with where the head parks at the docks. 30–50 mm off the rear or side panel, clear of gantry travel (the gantry moves in Z, so mount it on the frame or panel, not the gantry). Out of the CPAP and exhaust airflow. | Down the rear frame extrusion slot, through the deck pass-through to the Octopus. **About 1.1 m.** |
-| Chamber low | **T1, PF5** | Low in the chamber, about 50 mm above the bed surface, on a side or rear panel. Not touching the bed or in the bed fans' stream. | Short drop through the deck. **About 0.5 m.** |
+| Chamber top | **T0, PF4** | High at the rear, about level with where the head parks at the docks. 30–50 mm off the rear or side panel, clear of gantry travel (the gantry moves in Z, so mount it on the frame or panel, not the gantry). Out of the CPAP and exhaust airflow. | Down the rear frame extrusion slot inside the chamber, then forward along the deck edge to the **front-middle deck drop** (bay v5, near T2, kept ≥50 mm from motor bundles), then to the Octopus. **About 1.5 m.** |
+| Chamber low | **T1, PF5** | Low in the chamber, about 50 mm above the bed surface, on a side or rear panel. Not touching the bed or in the bed fans' stream. | Along the deck edge to the same front-middle deck drop. **About 0.6 m.** |
 | Electronics bay | **T2, PF6** | In free air near the Octopus drivers, not touching any heatsink or the PSUs | Inside the bay. **About 0.3 m.** |
 | SSR heatsink (approved) | T3, PF7 | the builder's metal cartridge thermistor, clamped into a hole or clip on the heatsink with thermal paste | Inside the bay. About 0.3 m. |
 
@@ -239,3 +242,26 @@ the builder owns all three. They're 100K NTC Beta 3950, so Klipper `sensor_type:
 3. ~~Which fans~~: ports settled (A13). Fan models: the builder's labels (A13 §8).
 4. ~~Thermistors~~: decided (T0 chamber top, T1 chamber low, T2 bay, all Generic 3950).
 5. Optional: case lighting, and the IEC inlet you have.
+
+## 12. Bay hardware: DIN rails and wire channels (CAD bay layout v6, 2026-11-28)
+
+the builder's stock: 2x 500 mm aluminium DIN rails, 3x 500 mm plastic wire channels (26 × 23 mm, slots every 13 mm). Full positions: `build/cad-model/notes/bay-layout-v6.md`.
+- **Rails (both used, cut to segments):** Rail 1 holds the LRS-350 (the builder's printed LRS-200 Voron bracket fits), the Octopus, and a 110 mm mains Wago segment by the inlet (221-500 carriers, front to back L, N1, N2, PE1, PE2). Rail 2 holds the LOP holder, the SSR heatsink and the RS-25, plus a 30 mm offcut for the 0V star. **Bond every rail segment to PE** (E2.6), because the SSR heatsink and the PSU brackets sit on them.
+- **Channels (all three):** LV on the left, mains along the front and right, DC beside the Octopus. No channel carries both mains and LV. Motor leads stay in their own sleeves.
+- **Bed leads:** a 20 mm deck hole at the rear. Heater and ground go east along the rear, then down the right side to SSR LOAD 2 (ring lug) and the N/PE Wagos (ferrules). TB goes west to the Octopus thermistor edge. TB crosses under rear motor sleeve A (24V Z) at about 26 mm. A short crossing like that is fine with the twisted pair; it only needs shielding if it runs alongside a motor lead for a long stretch.
+
+## 13. Wago list (draft, 2026-11-28; the builder's assortment to confirm)
+
+Assumes Wago 221 lever connectors (24–12 AWG, stranded OK, 20 A). The biggest 221 is 5 slots (221-415, about 30 × 19 × 8.5 mm). Don't use 2273 push-in Wagos here: they're for solid wire only.
+
+| Junction | Wires in | Count | Wago |
+|---|---|---|---|
+| **L** (switched, after the inlet) | inlet L 16 AWG; LRS L, RS-25 L, LOP CN1 L, all 18 AWG; SSR LOAD 1 16 AWG | 5 | 1x 221-415 (full) |
+| **N** | inlet N 16; LRS N, RS-25 N, LOP N, all 18; bed heater N leg 18 | 5 | 1x 221-415 (full) |
+| **PE** | inlet PE 16; LRS FG, RS-25 FG, LOP earth hole lug, frame lug, bed ground 16; DIN rail chain A and chain B (16 g/y) | 8 | 2x 221-415, bridged with a short 16 AWG g/y link (10 slots − 2 for the link = 8) |
+| **0V star** | LRS −V, LOP −V (its own wire), RS-25 −V, all 16–18 | 3 | 1x 221-413 (or a 415 for spares), on an isolated printed base, not on a rail |
+
+- **DIN rail PE:** daisy-chain the rail segments with ring-lug jumpers, rail 1 segments in one chain and rail 2 in another. Then only 2 wires (chain A and B) go back to the PE Wagos, instead of 6.
+- **Optional inline splices:** Link Board 24V extension (2x 221-412 or 221-2411 inline), if the builder joins the leads instead of replacing them.
+- **Total:** 4x 221-415 + 1x 221-413 (+ optional inline 2-slot).
+- **Mounts (chosen 2026-11-28):** Printables 76910 "WAGO 221 DIN rail holder" (one design fits 412/413/415), 5 printed in ASA at 100% infill: 4 on the 90 mm Wago rail by the inlet (L, N, PE1, PE2), 1 for the 0V star on its isolated base. the builder confirmed all his Wagos are lever-type 221s.

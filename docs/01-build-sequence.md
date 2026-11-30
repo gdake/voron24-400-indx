@@ -4,14 +4,16 @@ Starting point from the Progress tab of Voron sourcing.xlsx (read 2026-11-27). P
 
 ## Stage 1: finish the leftovers before the gantry
 
+STATUS 2026-11-29: Stage 1 DONE except marking the hot heater lead black (magnet, Z motors + pulleys, ground-to-plate meter check all done). Earlier: Z top tensioners, thermal fuse and bed ground DONE (the builder). As installed (the builder 2026-11-28, viewed from the BACK of the bed edge): ground lug in the far RIGHT hole, thermal fuse in the hole nearest the centre on that same side, third hole empty. Seen from the front, that is the left side of the bed. Still to do (the builder 03:57Z): mark the HOT bed heater lead (the one through the thermal fuse, goes to SSR LOAD 2 on a ring lug) black with tape or heat shrink at both ends, since both Keenovo leads are white; the other white lead goes to Wago N with a ferrule; tighten Z motor mount screws (one motor had shifted), install bed magnet sheet (p54), Z chain prep (JFLO ends, build/zchain); also check ground-wire-to-plate continuity. Printer stands on feet under the Z motors, not on the skirts.
+
 | Voron page | Task | Note |
 |---|---|---|
 | 28-30 | Deck: coroplast cut, feet, DIN rails | Coroplast already cut |
 | 38, 41-47 | Z motor pulleys, Z drives to frame, feet | Fysetc CNC Z drives use the CL "Z Drive Kit" guide, not the printed-part pages |
 | 49 | Z idler top tensioners | CL "Tool-free Tensioner for Z-Axis" |
 | 54 | Bed magnet sheet | |
-| 56 | 150C thermal fuse on the bed | |
-| 57 | Bed ground (ring terminal) | |
+| 56 | Thermal fuse on the bed: 150C installed (the builder confirmed 2026-11-28) | Plate edge (wire-exit side) has 3 tapped M3 holes (the builder 2026-11-27; centres approx: two holes 81.35 mm from one end and 70.85 mm apart, third 90.75 mm from the other end). Fuse: M3 screw + washer clamping it flat against the plate in the hole nearest the heater leads (shorter screw if it bottoms) |
+| 57 | Bed ground (ring terminal) | Another of the 3 edge holes, M3x6 BHCS, 18 AWG or larger PE; third hole spare (cable clip/strain relief) |
 | 84 | Z cable chain prep | JFLO 15x15 with printed ends in build/zchain |
 
 ## Stage 2: build the AWD drive frames on the bench (LDO pages 11-59) - DONE per the builder's photos 2026-11-27 (rear frames already on the rear extrusion)
@@ -24,10 +26,10 @@ Starting point from the Progress tab of Voron sourcing.xlsx (read 2026-11-27). P
 ## Stage 2b: dock rail bracket dry fit (do now, on the bench, before the front frames go on the Y extrusions)
 
 From the A3 dock-layout thread (full text: build/A3/assembly-steps-for-build-thread.md). A check, not an install. Report results here; they go to A3.
-1. Anchor screws (confirmed by A3 from the builder's photo): looking at a front frame from the top, with the bed side on the right and the front of the printer at the bottom, they are the bottom-right corner screw and the mid-right screw. Both are M3x32 FHCS into the motor and get swapped for M3x40 SHCS (bracket has 8 mm bosses under the heads). The upper-right corner screw is not used. Check: back one out and confirm the motor hole has at least 4 mm of spare thread below the current screw tip.
+1. Anchor screws (confirmed by A3 from the builder's photo): looking at a front frame from the top, with the bed side on the right and the front of the printer at the bottom, they are the bottom-right corner screw and the mid-right screw. Both are M3x32 FHCS into the motor and get swapped for M3x35 FHCS through the bracket countersinks (the builder has M3x35 FHCS; snug only, plastic countersink). The upper-right corner screw is not used. Check: back one out and confirm the motor hole has at least 4 mm of spare thread below the current screw tip.
 2. With a belt looped around those inner idlers, measure the free space inboard of the plate edge at beam height. The bracket leg needs about 9 mm.
-3. Confirm the front-right frame mirrors the front-left. DONE (2026-11-27; screw/hole depth also measured OK). Only item 2 open; it can wait until the belts are on.
-DO NOT PRINT the old S6_main_front-dock-rail-end-brackets_L-R.3mf (any version): it is replaced by S6_main_front-dock-rail-end-brackets-buffer27_L-R.3mf (in Voron400-3mf and build/3mf). Print that one only after the Stage 5b measurement confirms a 27 mm buffer. Anchor screws stay the same (M3x40 SHCS).
+3. Confirm the front-right frame mirrors the front-left. DONE (the builder 2026-11-27; screw/hole depth also measured OK). Only item 2 open; it can wait until the belts are on.
+DO NOT PRINT the old S6_main_front-dock-rail-end-brackets_L-R.3mf (any version): it is replaced by S6_main_front-dock-rail-end-brackets-buffer27_L-R.3mf (in Voron400-3mf and build/3mf). Print S6_main_front-dock-rail-end-brackets-buffer27_L-R_M3x35-FHCS (the builder's version; the _M3x40-SHCS-alt file is only for builders without 35 mm FHCS, and the no-suffix buffer27 file is obsolete, delete it from Voron400-3mf). Print only after the Stage 5b measurement confirms a 27 mm buffer.
 
 ## Stage 3: Y axis and XY joints
 
@@ -39,6 +41,27 @@ DO NOT PRINT the old S6_main_front-dock-rail-end-brackets_L-R.3mf (any version):
 ## Stage 4: gantry into the frame (Voron 108-122)
 
 Z joints (CL Z Joint guide), gantry install, Z belts, squaring.
+
+**ON HOLD 2026-11-29: the builder's bed extrusions run LEFT-RIGHT (kept; rear 82 mm, front 79.5/80 mm from frame inner faces, tops flush). CAD is re-placing the Z chain lower end, deck holes, bed fans and DIN T-nuts. Do NOT drill the D25 or the 20 mm bed-lead hole, and don't fit the chain lower end, until the new positions come in. **
+Z chain (CAD thread, full placement build/zchain/placement.md; JFLO 15x15; the builder's snap + flex checks DONE 2026-11-28):
+- Runs like stock: up from a fixed lower end at the rear, an upside-down U above the gantry, back down to an end on the gantry; both legs in the ~33 mm band between the X beam and the rear gantry extrusion.
+- DO NOT fit the stock z_chain_bottom_anchor, z_chain_guide, chain_retainer_bracket or the LDO z_chain_upper_mount (10x15 parts, in this chain's path).
+- NOW: lower end = v2 FEMALE end on TOP of the RIGHT bed-support extrusion at its rear end (printer X 267..287), 2x M5x10 + drop-in T-nuts at about 8.5 and 28.5 mm in front of the rear frame extrusion, snug only. Chain body just right of the extrusion, pointing up.
+- NOW: AWD motor-cable deck hole, 25 mm, centred 156 mm from the RIGHT inside frame face and 13 mm forward of the REAR frame inner face (84 mm right of the bed-lead hole). Grommet.
+- AFTER the gantry is in: set the lower end front-back (~3 mm clear of the rear gantry extrusion), then fit the new printed fixed-leg guide (centred over the fixed leg) and the new gantry-side end, both on TOP of the rear gantry extrusion with 2x M5x10 + T-nuts each. The upper end is centred 53 mm LEFT of the fixed leg (fixed leg at 165 mm from the right inside frame face, so the upper end at ~218 mm), tab's extra 8 mm pointing left away from the guide; final spot is where both legs hang plumb (it slides). Right side is blocked by the AWD rear drive. Pass the chain through the guide. the builder's printed v2 male end becomes a spare. the builder already printed the gantry end + guide (pre-trim version; CAD later trimmed the guide's front edge 0.75 mm for X beam clearance). CHECK: move the gantry through full Z and confirm the guide doesn't rub the X beam; reprint the updated plate only if it does.
+- Length ~610 mm pin to pin (usable 575-625; bend R 26.5 from the builder's 73 mm U). Pitch 19.8 mm (the builder: 198 mm per 10 links pin to pin) => 31 links (~614 mm), CAD-confirmed: ~21 mm straight above the upper end and loop ~14 mm under the top panel at max Z. 30 also OK, 29 minimum, NEVER 32 (loop within ~4 mm of the top panel). Trim by unsnapping links. Check with the gantry at max Z: at least one straight link above the upper end, and the loop top at least 8 mm under the top panel (expect ~16 mm).
+- Cables: the 4 AWD motor cables only, run along the top of the rear gantry extrusion into the chain end, tied in its two zip-tie slots; nothing hangs in front of that extrusion near the chain. LABEL both ends (M1-M8).
+
+**BED HEIGHT CHECK (added 2026-11-29, do at end of Stage 4 with gantry + one INDX tool on):** CAD estimate says the nozzle bottoms out ~9-10 mm ABOVE the PEI because the builder's bed extrusions sit in the frame plane. Hand-lower the gantry until the Z carriages stop, measure nozzle tip to PEI at all 4 corners, then raise the bed by (largest gap + 5 mm) by raising the bed extrusions on brackets (CAD part; bed screws are under the magnet, do NOT cut it). The deck then gets trimmed to fit inside the 520x520 opening and rides up with the crossmembers, with edge clips in the rail slots. Deck cut plan READY: build/cad-model/deck/README.md + deck_trimmed_519_v1.png (519x519, Z-belt corner notches, CPAP D28, support M5 holes, edge clips; bed-lead D20 and Z-chain D25 provisional). DXF in OneDrive Downloads\voron-cad\deck\. Don't change the bed before this measurement. No mechanical Z endstop (Z homes on the INDX load cell).
+
+Gantry wiring rule (A4/CAD 2026-11-28): the AWD rear motor leads coming off the Z chain run on top of or behind the rear gantry extrusion (printer Y 498 or more) and are tied there. Nothing may hang down into the rear band behind the gantry (CPAP hose and umbilical clearance). LABEL both ends of each motor lead (M1-M8).
+
+## Stage 4b: narrow CPAP duct dry fit (the builder 2026-11-28; plate DUCT-FIT-TEST_Alx3dp-3.1_lower-upper_PLA, printing now)
+Do this once the gantry is in and the INDX head is on the X carriage; easiest before the A/B belts so the head slides freely by hand.
+1. Mount the Alx3dp Monolith test duct (lower + upper) on the INDX toolhead.
+2. Slide the head through full X travel, at the front and the back of Y travel.
+3. Check clearance at: the back of the X beam, the belts (both runs), both XY joints at the X ends, the umbilical/cable path, and the Beacon.
+4. Note any rub or near-miss with a photo and the gap in mm. Results go to the thread "Design a narrower CPAP duct for docks".
 
 ## Stage 5: A/B belts (LDO 76-94)
 
@@ -54,49 +77,99 @@ Once the gantry is on the Y rails with XY joints and the INDX carriage fitted, b
 
 ## Stage 6: dock fit test and front dock rail
 
+Caution (community reports, unverified; build/research/2026-11-27_indx-on-voron24-builder-reports.md): some docks and tools shipped with magnets reversed. Test polarity on every tool/dock pair before pressing the 3x8 mm magnets in (the tool should pull firmly into the dock, not push away), and seat them with a clamp or the magnet jig, never a hammer. Early dock screw holes strip easily; drive screws gently. Print dock parts with 4+ perimeters and 25%+ infill.
+
 Step B, bench dock fit test (any time once printed): 2020 offcut ~150 mm clamped to the bench, 3 community 2020 dock bodies with Bondtech hardware, spacing strips 41/42/44 mm. Hold the INDX head with CPAP duct and a tool, pick and park by hand at each pitch. Report which spacing clears.
 
-Step C, install the rail (after gantry install, Step B and Stage 5b). Brackets: S6_main_front-dock-rail-end-brackets-buffer27_L-R. The rail sits 27 mm further forward than the original design; check about 4 mm gap between the rail front and the closed doors once the doors are on.
-1. On each front frame swap the 2 inner-corner M3x32 FHCS for M3x40 SHCS clamping the bracket top plate, one screw at a time.
+Step C, install the rail (after gantry install, Step B and Stage 5b). Brackets: S6_main_front-dock-rail-end-brackets-buffer27_L-R_M3x35-FHCS. The rail sits 27 mm further forward than the original design; check about 4 mm gap between the rail front and the closed doors once the doors are on.
+1. On each front frame swap the 2 inner-corner M3x32 FHCS for M3x35 FHCS through the bracket countersinks, one screw at a time. Snug them, don't crank (plastic countersink).
 2. Cut the 2020 to fit between brackets (~365 mm, measure). Tap both ends M6 (the builder's 2020 has the large centre bore).
 3. Bolt rail ends through the vertical slots with M6x12 BHCS + washers, loose.
 4. Fit 8 docks with the final spacing strips, centred on the bed (X ~202).
 5. Set rail height with the INDX dock calibration jig (docked tool 2 mm above held tool, INDX wiki "Mount the Dock"), then tighten.
-Hardware: 4x M3x40 SHCS, 2x M6x12 BHCS, 2x M6 washers, 2020 ~365 mm, 8 dock hardware kits.
+Hardware: 4x M3x35 FHCS, 2x M6x12 BHCS, 2x M6 washers, 2020 ~365 mm, 8 dock hardware kits.
 
 ## Stage 7: electronics build (E0-E10)
 
 Full steps: build/A4/electronics-build-steps.md. Schematics: Sheet 1 build/A4/schematic-power.png (mains, PSUs, earth), Sheet 2 build/A4/schematic-octopus.png (every Octopus header and jumper). Pin map: build/A4/pin-map.md. Jumpers, thermistor slots and the HE1-after-flash rule cross-checked against build/A7/printer.cfg (2026-11-27): consistent.
 
+Bay prep from the CAD model (full list build/cad-model/notes/bay-layout-v6.md):
+- **ON HOLD (see Z chain note): position being redone by CAD.** Bed-lead deck hole (before E2 bed wiring): cut a 20 mm hole in the coroplast deck, centred 240 mm from the RIGHT inside frame face and 12 mm forward of the REAR frame inner face (= 280 mm from the left inside face, 20 mm right of centre), just right of the Z chain lower mount. The CPAP blower sits only 8 mm to the left underneath, so check that spot before cutting. Fit a grommet. Run the bed leads (both heater leads, ground, thermistor pair) flat along the deck from the bed's back edge to the hole; leave ~300 mm of ground lead and ~150 mm of heater lead below the deck.
+- DIN rail cuts from the builder's stock: Rail 1 = 200 (LRS) + 168 (Octopus) + 90 (mains Wagos: 4x 221-415 = L, N, PE1, PE2, with PE1 and PE2 bridged). Rail 2 = 100 (LOP) + 88 (SSR) + 70 (RS-25). The DC 0V star (a 221-413) goes on a printed, non-conductive base, NOT a DIN offcut (so it can't bridge to a PE rail).
+- PE-bond every DIN rail segment (bay v6.2): two daisy chains with ring lugs, rail 1 pieces to PE1 and rail 2 pieces to PE2 (~1.4 m green/yellow total). Then meter each segment at under 1 ohm to the inlet PE pin (do with E2 checks).
+- Wire channel cuts: 346 (LV, left), 265 + 131 (mains, front and right; right piece stops short of the rear outlet fan), 221 + 49 (DC).
+
+**LABEL EVERY WIRE (the builder's rule):** at every wiring step, label both ends of each wire or cable before moving on (what it is + where it lands, e.g. "BED HOT -> SSR L2", "T0 chamber_top", "MOTOR6 A-front"). Each E-row below ends with a LABEL check naming wire IDs; the label text for every ID is in the "Label list" at the end of build/A4/electronics-build-steps.md; don't tick a step until its labels are on.
+
 | Step | What | Sheet |
 |---|---|---|
 | E0 | Octopus jumpers on the bench, no drivers | 2 |
 | E1 | Deck layout; cover on the LOP. Pi 5 and INDX Link Board mount high on the rear at the umbilical anchor (not in the bay); see E1.2 for cable runs | 1 |
-| E2 | Mains wiring, PE bonds, meter checks (plug pulled). Assumes Stage 1 fuse + bed ground done | 1 |
+| E2 | Mains wiring, PE bonds, meter checks (plug pulled). Assumes Stage 1 fuse + bed ground done. LABEL both ends: mains L1-L9 + bed B1-B3 | 1 |
 | E3 | First mains power-up, no DC loads: LRS 24.0 V, RS-25 5.1 V, LOP 52.0 V | 1 |
-| E4 | DC feeds and the 0 V star (plug pulled) | 1, 2 |
+| E4 | DC feeds and the 0 V star (plug pulled). LABEL both ends: DC D1-D9 (54V also red tape) | 1, 2 |
 | E5 | VM check per driver socket, still no drivers | 2 |
-| E6 | Drivers and motors | 2 |
-| E7 | Thermistors T0-T3 and bed (all plugged before first Kalico start) | 2 |
-| E8 | Fans (recheck jumpers before each plug) | 2 |
-| E9 | Pi, USB (Pi to Octopus ~1.5 m), screen (~1.5-2 m cables), INDX Link Cable (reach check before fixing) | 2 |
-| E10 | SSR control only after Kalico is flashed, then the A10 commissioning runbook | 1, 2 |
+| E6 | Drivers and motors. LABEL both ends: motors M1-M8 | 2 |
+| E7 | Thermistors T0-T3 and bed (all plugged before first Kalico start). LABEL both ends: thermistors T-B, T0-T3 | 2 |
+| E8 | Fans (recheck jumpers before each plug). LABEL both ends: fans F0-F5 | 2 |
+| E9 | Pi, USB (Pi to Octopus ~1.5 m), screen (~1.5-2 m cables), INDX Link Cable (reach check before fixing). LABEL both ends: USB/HDMI/Link U1-U6 | 2 |
+| E10 | SSR control only after Kalico is flashed, then the A10 commissioning runbook. LABEL both ends: SSR control S1, Beacon pigtail U7 | 1, 2 |
+
+Pi 5 + INDX Link Board enclosure (with E1.2; files build/A4/pi-enclosure/, base + lid + README; box moves to the LEFT SIDE of the frame (no depth behind the printer); steps 4-6 rev 2026-11-28 17:20Z, side-panel cable hole; back-panel pass cancelled):
+1. Print base and lid in ABS/ASA (latest files, 10 mm pads).
+2. Heat-set inserts: 4x M2.5 (Pi standoffs), 3x M3 (Link Board), 4x M3 (lid corners).
+3. Fit the Pi 5 (USB end toward the bottom gland) and the Link Board (XT30 end toward the top), Link switch on USB.
+4a. Side panel (FINAL, the builder OK'd drilling): hold the printed box in place with its top flush with the frame top, mark the centre of each of the three pad slots, drill 6 mm (box alone pressed on the panel, or through the spacer slots). UPDATED 2026-11-30 (draft 12, separate spacers pi_link_spacers.stl): glue the round pass ring to the box floor around the 16 mm hole first; put a 20x20 spacer under each rear ear and the top spacer under the inside top bolt, between box and side panel; mount with 2x M5x20 through the ears and 1x M5x16 for the top bolt from inside the box, into T-nuts. Bolt the box on BEFORE the printer goes onto the shelf. When placing the printer, keep it square and check the ~7.6 mm gap between the box lid and the rack end upright.
+4b. Side panel cable hole (rev 2026-11-28 17:20Z; the back-panel pass is CANCELLED, back panel stays solid): with the box held in place as the drill guide, also mark through its 16 mm cable hole (box back, near the top front corner of the box) and drill 16 mm, about 95 mm forward of the left rear vertical's outer face and 40 mm below the frame top (CAD-checked: spans Z 524..540, above the gantry with position_max 380; drill once the box is printed).
+5. Sleeve gland on the left rear side skirt (Y 431, Z -90.6). Cut 0.65 m of 25 mm braided sleeve (~0.5 m routed), run it up the outside of the side to the box's bottom gland. Cables: Pi 5V 16 AWG, Link 24V 18 AWG, Pi-to-Octopus USB, screen HDMI and touch USB.
+6. Feed the INDX Link Cable and the webcam USB through the box hole and the side-panel hole into the chamber. Run them along the panel to the top-left extrusion, then rearward and across the top rear to the umbilical anchor (top rear, left of centre). Every bend gentler than a soup can (30 mm radius or more). Coil spare Link Cable loosely (40 mm radius or more). Webcam USB goes forward along the top-left to the camera at the front upper left. LABEL both ends: U6 "INDX LINK BOARD<->HEAD", U5 "USB CAM". Umbilical about 0.7 m; the CPAP hose comes up the rear riser (see CPAP steps in the fan list below).
+7. Close the lid (4x M3); the lid hole sits over the Pi fan.
 
 Fan hardware to mount before E8 (from the fan thread, full plan build/A13/fans-exhaust-filtration-plan.md):
 - Bay: 2x GDSTIME 6020 24V in the skirts, one in and one out, so air crosses the drivers then the SSR heatsink (fins in line with the airflow). T2 downstream of the drivers per E7.
 - Driver duct: the builder's printed Octopus duct with 12V fan (FAN5); check it clears the 5160T Pro heatsinks once drivers are in (E6).
 - Bed: 4x 24V 5015 blowers on the 2020 bed-support rails (one M5 bolt + T-nut each), two per rail, outlets outward; wire as 2 pairs, each with a plug (FAN4). Deck-to-bed gap 27.5 mm, they fit.
-- CPAP: BTT Voron-Exhaust-UTK-without-fan hood in the stock top-rear spot; extend its power and signal leads to about 1.5 m.
-- Bring-up: run the SSR soak (runbook C1a/C1b) with the bed fans on.
+- CPAP blower + PRINTED hose riser (the builder chose printed; replaces the aluminium tube. Full steps build/A13/cpap-riser/printed/README.md; plate build/3mf/S7_main_cpap-riser_3-tube-segments_elbow-L-R.3mf. Do after the deck and blower are in, the gantry is installed, and the rear AWD motor leads run on/behind the rear gantry extrusion):
+  Hardware: 5x M5 drop-in T-nuts total (frame already built; 3 riser + 2 cradle), 3x M5x10 BHCS, 2x M5x16 BHCS, 3x M3x25 SHCS + nuts, 1x M3x30 (or 35) SHCS + nut + washer, 1 small zip tie (3.6 mm or narrower), optional thin CA.
+  Blower (fans thread, build/A13/cpap-bay/README.md; printed cradle + outlet elbow; 2x M5x10 BHCS + 2 more M5 drop-in T-nuts):
+  B1. Check the front slot of the rear bottom 2020 between printer X ~65 and ~150; slide any printed deck support along the slot out of the way. Drop 2 M5 T-nuts in near X 83 and X 113.
+  B2. Bolt the cradle to them with 2x M5x10 BHCS (heads on the plate's front face), slightly loose.
+  B3. Push the outlet elbow onto the blower's outlet spigot (snug slip fit), hose spigot pointing up.
+  B4. Set the blower in the cradle inlet DOWN, motor face up, rim lugs on the ring, outlet + elbow in the open sector, ribbon cable in the lip gap. Zip-tie it.
+  B5. (after the deck hole, step 2 below) Slide the cradle sideways until the elbow's hose spigot is centred under the deck hole, then tighten the M5s.
+  B6. Connect the blower to its BLDC driver board (in the bay), driver to FAN0 PA8 per the wiring plan. Keep ~15 mm free under the inlet.
+  Riser:
+  1. Print the plate. Check the hose slides through each segment by hand; dry-fit the two lap joints (sand the male stub lightly if tight).
+  2. Cut a 28 mm deck hole at printer X 157, Y 481.45; deburr.
+  3. Drop 1 M5 T-nut into the top slot of the rear bottom extrusion near X 157, and 2 into the bottom slot of the top rear extrusion around X 157.
+  4. BEFORE seating the riser base: push the bare CPAP hose (cuff cut off) down through the 28 mm deck hole onto the blower elbow spigot, past the barb. Then thread the riser segments down over the hose from the top, in order: base (hose enters the flange end), middle (recess end down), top (recess end down). Push the joints together (optional thin CA; hold straight against a level until set).
+  5. Seat the flange on the deck over the hole, tab on the extrusion; M5x10 into the T-nut, snug only.
+  6. Lay the hose into the right elbow half, up through the socket, round the bend and out the bell mouth. Close the left half; 3x M3x25 (heads in right-half counterbores, nuts in left-half traps) plus the M3x30 at the front-lower spot (nut + washer outside), all finger-tight.
+  7. Slide the elbow down over the tube top, swing its arms under the top rear extrusion, 2x M5x16 up into the T-nuts, finger-tight.
+  8. PLUMB check in BOTH directions with a level. Then tighten the M5s, then the M3s.
+  9. Hand-sweep: toolhead at rear-most Y, across all X, through full Z. Nothing may touch. Tight spots: X beam and rear gantry extrusion (~3.9 mm each side of the tube), head strain relief below the elbow mouth at full rear/full height (~3.7 mm).
+  10. Link Cable: along the rear band to the elbow (about Y 486, Z 552), turn forward just left of the elbow (30 mm bend radius or more), zip-tie on the tab between the two slots, then forward with the hose into the umbilical. LABEL both ends of the Link Cable now (U6 "INDX LINK BOARD<->HEAD") if not done.
+  11. Push the top of the hose onto INDX_CPAP_Duct_Top (15 mm spigot); the bottom is already on the blower elbow from step 4.
+  LABEL both ends: CPAP power D4 "24V CPAP +/-", signal F0 "FAN0 CPAP PWM".
+  NOTE (CAD hub 2026-11-29): above the riser the CPAP hose will run in cable chains (Y chain on the left gantry side, X chain over the head) with a hanging loop from the riser; those parts and steps are still in design.
+- CPAP hose (the builder's 15 mm ID slimline, ~19 mm OD, 22 mm rubber cuffs): (1) cut both cuffs off, square between wire turns just past each cuff; (2) push 15-20 mm of bare hose onto the 15 mm OD spigot of INDX_CPAP_Duct_Top at the head and onto the blower outlet spigot in the bay (via the riser above); (3) secure each end with a small zip tie or 16-22 mm hose clamp, clear of the cut wire end; (4) run it along the umbilical with slack: not stretched with the head at the far front corner and gantry at the bottom, not rubbing the docks. Loose joint: ask for a printed sleeve.
+- Bring-up: run the SSR soak at 120C (runbook C1a/C1b; bed max_temp 125) with the bed fans on.
 
-Bed circuit: L -> SSR -> Micro-Fit pin 1 -> 150C fuse -> heater -> pin 2 N; pin 3 PE to the plate.
+Bed circuit (A4 E2, rev 2026-11-28 15:41Z): no bed splice. L -> Wago L -> SSR LOAD 1; SSR LOAD 2 -> ring lug on the bed's switched leg (that leg carries the thermal fuse, marked 150C, on the bed side). Other heater leg -> Wago N with a ferrule. 16 AWG bed ground -> Wago PE with a ferrule. L/N/PE Wagos on the DIN rail (the builder's community Wago DIN mount prints or Wago 221-500 carriers). All bed leads incl. thermistor pass one small deck hole by the rear frame, then split: mains right, thermistor to TB left. Details build/A4/electronics-build-steps.md.
 
 ## Stage 7a: 400 skirts (Voron manual 240-261; fit before E8 so the bay fans can be plugged)
 
-Stock Voron skirts stretched for the 520 frame, same hardware and steps as the manual. Plates (ABS, no supports): build/3mf/S7_main_400-skirts_1-rear-center_front-a-b.3mf, S7_main_400-skirts_2-sides-x4.3mf, S7_main_400-skirts_3-side-fan-supports-x2.3mf. Details: build/skirts400/README.md.
-1. Sides: each side is three pieces: side skirt a (corner), the middle side_fan_support (180 mm, plate S7_..._3), side skirt b (corner). Both fan stacks for that side (grill, GDSTIME 6020, retainer) mount on the middle fan support. One fan in, one out (FAN1).
-2. Rear: rear centre, then the new keystone panel (1 jack + 1 in sleeve gland; plate S7_main_rear-keystone-panel_1-jack_sleeve-gland_B-mirrored only, skip A) at the LEFT rear corner where the Pi enclosure sleeve goes, and the power inlet panel at the RIGHT rear corner. Gland (collar and clamp sit on the OUTSIDE of the panel, in the skirt recess): melt 2x M3 heat inserts horizontally into the collar half; the braided sleeve comes down the left rear vertical into the collar from behind the printer, cables pass through the 26 mm hole into the bay; fit the clamp half with 2x M3x12 SHCS, tightened from behind the printer, until the sleeve is gripped. Keystone blank only needed if the jack stays empty. The inlet panel waits on the builder's caliper measurements of the KYDA DE-14 and Eaton HTB-82I-R; leave that bay open or use the temporary mount until then.
-3. Front: front a and b, leaving the 117 mm centre slot for the 7 in screen mount (still being designed).
+Stock Voron skirts stretched for the 520 frame, same hardware and steps as the manual. Plates (ABS, no supports): build/3mf/S7_main_400-skirts_1-rear-center_front-a-b.3mf, S7_main_400-skirts_2-sides-front-x2.3mf (side a for the RIGHT FRONT, side b for the LEFT FRONT; the withdrawn sides-x3 plate should be deleted if downloaded), S7_main_left-rear-side-skirt_sleeve-gland_mirrored-keystone.3mf, S7_main_400-skirts_3-side-fan-supports-x2.3mf. Details: build/skirts400/README.md.
+1. Sides: each side is three pieces: side skirt a (corner), the middle side_fan_support (180 mm, plate S7_..._3), side skirt b (corner). Both fan stacks for that side (grill, GDSTIME 6020, retainer) mount on the middle fan support. One fan in, one out (FAN1). Left rear corner uses the gland side skirt: melt 2x M3 heat-set inserts into its collar half, pass the cables through the 26 mm hole from outside, push the 1 in sleeve end into the collar, fit the clamp half with 2x M3x12 (reachable from the left side). The sleeve runs up the outside of the left rear vertical to the Pi box. Right rear corner stays open until the inlet side skirt is designed (parts arriving). Do NOT print the old sides-x4 or sides-x3 plates, keystone panel A/B plates, or the stock keystone_panel on S5_main_doors_keystone.
+2. Rear: rear centre, then the stock 2-jack keystone panel (mirrored) at the LEFT rear corner and a plain blank panel at the RIGHT rear corner (print build/3mf/S7_main_rear-corner-blank_right-rear.3mf). The power inlet moves to the right side skirt (rear piece), designed once the builder's Digikey inlet and fuse holder arrive. The Pi sleeve gland is now on the left rear side skirt (Y 431, Z -90.6): print build/3mf/S7_main_left-rear-side-skirt_sleeve-gland_mirrored-keystone.3mf (left rear side skirt with gland + mirrored keystone panel) instead of the 1-jack keystone panel B. Until the inlet side skirt exists, use the temporary inlet mount.
+3. Front: front a and b, leaving the 117 mm centre slot for the 7 in screen mount.
+4. Screen mount + enclosure (print build/3mf/S7_main_7in-screen-tilt-mount_TREE-SUPPORTS.3mf, re-sliced 2026-11-28 ~01:48Z with 22 deg tilt clear of the door handles, base about 4 mm above the shelf; replace any older copy, ABS, upright as on the plate, tree supports under the sloped deck; plus S7_main_7in-screen-enclosure-bezel_face-down.3mf, no supports). Hardware: 2x M5x10 BHCS + 2x M5 T-nuts, 4x M2.5x16 self-tapping, micro-HDMI (Pi 5) to full-size HDMI (screen) cable about 2 m (the builder's cable if it reaches; straight plug fine, right-angle optional), touch micro-USB ~2 m to the Pi, power micro-USB ~1 m from the RS-25-5 5V in the bay.
+    a. Fit the mount into the centre slot, top tab under the front bottom extrusion, 2x M5 into the extrusion's bottom slot (screwdriver from below: before the bottom panel or with the printer tilted).
+    b. Route HDMI and touch from the Pi box (left side) down the sleeve through the left rear side skirt gland into the bay, forward under the deck; power from the RS-25-5 in the bay. All 3 go out through the mount face-plate window, then up through the deck window.
+    Power pigtail (make before c): cut one of the builder's micro-USB cables, keeping enough on the micro-USB end to reach from the RS-25-5 to the screen's power port (plan ~1 m; measure the route). Strip the jacket; red = +5V, black = GND; cut back and insulate green and white. Ferrules on red and black to RS-25-5 +V / -V. Before plugging into the screen, check polarity with a meter at the micro-USB plug (outer shell = GND, ~5V on the +pin). Touch uses a separate uncut micro-USB data cable to the Pi.
+    c. Plug HDMI, touch and power at the screen's connector edge, which goes on the LEFT.
+    d. Lay the screen on the 4 standoffs, put the bezel over it (its cable opening on the LEFT), and drive 4x M2.5x16 through the bezel bosses and ear holes into the standoffs, snug only.
+    e. If the image is upside down, rotate it in the Pi/KlipperScreen config.
 
 ## Stage 8: INDX calibration (after software setup and motion bring-up, A10 runbook stages S and M)
 
@@ -104,6 +177,7 @@ From the INDX config thread (full details build/A8/README.md). Config assumes 8 
 1. Print the INDX dock calibration jig (INDX_Dock_calibration_tool.stl); it is also used to set rail height in Stage 6.
 2. Load cell: CALIBRATE_LOAD_CELL with the head empty, seat a tool by hand, CALIBRATE_LOAD_CELL_APPLY GRAMS=1600, SAVE_CONFIG.
 3. First home: T0 on the head by hand, MANUAL_TOOL_SEAT TOOL=0, then G28 (dock trips are refused while docks_calibrated is False).
+Caution before steps 4-5 (community reports): tension both A/B belts evenly and finish QGL first; re-measure every dock after any later belt change. If CALIBRATE_DOCK_X is used instead of READ_DOCK_POSITION, hold the head against the dock until the XY motors energise. Leave fast tool-change speed tests until the panels are on (Stage 9); open frames oscillate.
 4. dock_y per tool: seat it by hand, jog Y toward the dock in 0.1 mm steps until fully seated, CAL_SET_DOCK_Y, paste into indx.cfg. Hand on the e-stop; never jog Y toward a dock until X is right.
 5. dock_x per tool: after G28, jog to the dock centre, READ_DOCK_POSITION TOOL=n (not CALIBRATE_DOCK_X).
 6. clearance_y = highest dock_y + 26.
@@ -115,18 +189,30 @@ Gates: XY homing repeatable within 0.05 mm; dock pickup within 0.2 mm.
 
 ## Stage 9: panels and exhaust port
 
-Exhaust port (after the dock fit test and umbilical routing fix its final spot; assembly in build/A13/exhaust-port/README.md):
-1. Upper back panel, side away from the umbilical, at least 30 mm from the CPAP hood: cut a 116 mm hole plus 4x 4.5 mm holes on a 105 mm square.
-2. Clamp ring inside, then the Noctua NF-F12 iPPC 12V (airflow out) with 4x M4x40 + nylocs.
-3. Foam tape, slide the printed box over. Top slotted tabs bolt through the ACM into M5 T-nuts in the top rear extrusion; bottom tabs take M4 + nut inside.
-4. Fan lead through the side hole, 2-pin plug, to FAN2 (12V jumper).
-5. 4 in duct on the collar, then backdraft damper and blast gate at or above the printer top, gate slide pointing sideways.
+Exhaust port v3 rev D (built-in backdraft flap), RIGHT side panel (approved by the builder 2026-11-27; full README build/A13/exhaust-port/side-v3/README.md). Parts (ABS/ASA): A panel plate (grille face down, no supports), B hood (flange down, tree supports in cavity ceiling only), C backdraft flap (print notes in README). Mirror-specific: collar faces REAR on the right panel.
+Hardware: 16x M3 heat-set inserts (4 fan, 4 panel, 8 hood), 4x M3x30 SHCS + 4 washers (fan), 4x M3x8 FHCS (plate to panel; M3x10 would poke through), 8x M3x8 SHCS (hood), thin foam tape, ~60 mm of 1.75 mm filament (flap hinge pin), 4 in duct + clamp (blast gate in the duct run).
+1. Press all 16 inserts: fan inserts from the fan side (opposite the grille), panel inserts from the grille side, hood inserts into the 8 blind holes on the fan side.
+2. Right side ACM panel (3 mm ACM on 1.5 mm foam tape, lightly compressed; the builder 2026-11-28): cut a 116 mm round hole centred at printer Y 380, Z 420; drill 4x 3.4 mm holes at +-72 mm up/down/front/back from the centre, countersunk on the chamber side (lay the printed plate on the panel as a template). Chamfer the chamber-side edge of the big hole.
+3. Plate to the OUTSIDE of the panel with 4x M3x8 countersunk from inside the chamber; heads flush or below.
+4. Fan to plate with 4x M3x30 + washers, airflow arrow pointing AWAY from the panel (blowing out); lead toward the front-bottom corner.
+5. Fan lead out through the slot in the hood's front wall, down to the bay: FAN2 with the 12V jumper.
+6. Foam tape under the hood floor behind the plate; fit the hood (collar to the rear and outward) with 8x M3x8.
+7. Backdraft flap (rev D): hold the flap (part C) inside the collar, flat face against the D-shaped seat, knuckle at the top. Push ~60 mm of 1.75 mm filament through one collar wall, the knuckle and the other wall; melt or bend the ends. Check it swings open about 45 deg and drops shut on its own.
+8. 4 in duct onto the collar with a clamp, run along the wall behind the Qidi and P1S.
+9. Once the gantry is in: straightedge across the right frame face at a couple of gantry heights; nothing on the gantry ends may rub the panel plane.
+(Old back-panel exhaust steps are dropped.)
+
+PTFE entry plate in the top panel (CAD hub, centred outlet chosen by the builder; details build/feed-entry/README.md):
+1. In the 3 mm top panel cut an 80 x 14 mm obround slot, long side left-right, centred 280 mm from the LEFT frame outer face and 238 mm from the FRONT frame outer face (measure from the frame, not the panel edge). Drill 2x 3.4 mm holes on the slot axis, 46 mm each side of centre.
+2. Bottom plate under the panel with its tongue up in the slot, top plate on top, 2x M3x12 into the trapped nuts. Snug only (acrylic).
+3. Feed each PTFE up through its hole from inside, in tool order, T0 at the dimple end (left), before the tubes go into the drybox buffer. Label each tube with its tool number at both ends.
+4. Check each tube slides freely by hand.
 
 Door buffer (before hanging the doors; print only after Stage 5b confirms 27 mm, files S5_main_door-buffer-27mm_*: 4 corner plates + middles x4):
-1. Fit 10 M3 heat inserts: 6 hinge spots on the front face of the vertical strips, 2 latch spots at the centre of the top and bottom strips, 2 in the underside of the bottom middle piece at X 160 and 245 (for the 7 in screen bracket; the screen mount itself, hanging from these inserts plus the 117 mm skirt slot, comes from the skirts thread).
+1. Fit 10 M3 heat inserts (hinge and latch inserts are 8 mm deep pockets: press flush with the front face; use the buffer 3MFs updated 2026-11-27 ~21:45 UTC): 6 hinge spots on the front face of the vertical strips, 2 latch spots at the centre of the top and bottom strips, 2 in the underside of the bottom middle piece at X 160 and 245 (no longer needed by the screen mount; optional).
 2. Drop 24 M3 hammerhead T-nuts into the front frame slots: 6 per vertical, 6 across the top, 6 across the bottom.
 3. Fit the four corners first, then the four middles (half-laps overlap the corners); slot ribs on the back locate each piece. M3x10 SHCS through the counterbored holes from the front, snug evenly.
-4. Hang the stock printed hinges and latches on the inserts with their M3x8, then the doors. Check the ~4 mm rail-to-door gap.
+4. Hang the stock printed hinges and latches (their slot keys drop into pockets in the buffer face, so they sit flat) on the inserts with their M3x8 (M3x10 also fits for more grip), then the doors. Check the ~4 mm rail-to-door gap.
 
 ## Then
 

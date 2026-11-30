@@ -41,7 +41,7 @@ PLATES = [
     ]),
     ("S4a", "S4_main_panel-clips-4mm_bottom-panel", MAIN, False, [
         (f"{V}/Panel_Mounting/corner_panel_clip_4mm_x8.stl", 8, 0),
-        (f"{V}/Panel_Mounting/midspan_panel_clip_4mm_x7.stl", 11, 0),  # 7 stock + 4 extra for the 400 (2026-11-25)
+        (f"{V}/Panel_Mounting/midspan_panel_clip_4mm_x7.stl", 11, 0),  # 7 stock + 4 extra for the 400 (the builder 2026-11-25)
         (f"{V}/Panel_Mounting/bottom_panel_clip_x4.stl", 4, 0),
         (f"{V}/Panel_Mounting/bottom_panel_hinge_x2.stl", 2, 0),
     ]),

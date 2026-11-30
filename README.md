@@ -4,7 +4,7 @@ A Voron 2.4 R2 at 400 x 400 x 400 mm with a CNC aluminium parts kit, LDO CNC AWD
 
 This repo holds everything made for the build: original printed parts (STEP, STL, parametric source), print-ready OrcaSlicer plates, the Kalico/INDX printer config, Pi setup scripts, wiring diagrams, the BOM, step-by-step build and commissioning guides, and a [links page](links.md) to every upstream project used.
 
-> **Status: in progress (Nov 2026).** The frame, bed, Z drives and LDO AWD drive frames are built. Configs are drafts until commissioning. Values marked `### PH` in configs are placeholders to measure on your own machine.
+> **Status: in progress (Nov 2026). Synced daily from the build project.** The frame, bed, Z drives and LDO AWD drive frames are built. Configs are drafts until commissioning. Values marked `### PH` in configs are placeholders to measure on your own machine.
 
 ## The machine
 | Area | Choice |
@@ -24,13 +24,15 @@ This repo holds everything made for the build: original printed parts (STEP, STL
 |---|---|
 | [`docs/`](docs) | Build sequence, dock rail assembly, dock layout, wiring plan and diagrams, fan/exhaust plan, Pi setup, firmware flashing, sensorless homing, commissioning runbook |
 | [`bom/`](bom) | Shopping list, shortfall vs. the stock Voron BOM, wiring parts |
-| [`parts/`](parts) | Original and modified printed parts: dock rail + door buffer, 400 skirts, keystone gland, exhaust port, Pi enclosure, JFLO Z-chain ends |
+| [`parts/`](parts) | Original and modified printed parts: dock rail + door buffer, 400 skirts (with keystone gland and 7in screen mount), exhaust ports, CPAP bay cradle and riser, Pi enclosure, JFLO Z-chain ends, PTFE feed entry, drybox inserts |
+| [`panels/`](panels) | Panel drawings (DXF/PDF) for the 400 |
 | [`plates/`](plates) | Print-ready OrcaSlicer 2.5.2 3MF plates in build order (P1S ABS profile) + generator |
 | [`config/`](config) | `printer.cfg`, INDX config and homing, PRINT_START, dock layout includes, sensorless homing, Octopus Kalico build config, Moonraker |
 | [`pi-setup/`](pi-setup) | Pi 5 setup scripts (base system, KIAUH/Kalico, Beacon + INDX add-ons) |
 | [`slicer/`](slicer) | OrcaSlicer INDX printer/process/filament presets (8T and 9T) |
 | [`cad/`](cad) | Notes and scripts for the full-printer CAD model. Full STEP assemblies are on the [Releases page](https://github.com/gdake/voron24-400-indx/releases/tag/cad-2026-11-27) |
-| [`photos/`](photos) | Build photos |
+| [`photos/`](photos) | Build and print photos |
+| [`docs/research/`](docs/research) | Notes from other INDX-on-Voron builders |
 | [`links.md`](links.md) | Every upstream repo, doc and model used, with versions |
 
 ## Where to start

@@ -38,6 +38,7 @@ for c in ("bottom", "top", "left", "right"):
     mids.append((f"buffer{D}_middle_{c}", m))
 place(mids, f"S5_main_door-buffer-{D}mm_middles-x4.3mf")
 
-l = trimesh.load(f"front_rail_end_bracket_buffer{D}_left.stl"); l.apply_transform(R(np.pi / 2, [0, 1, 0]))    # +X (leg inner) face down
-r = trimesh.load(f"front_rail_end_bracket_buffer{D}_right.stl"); r.apply_transform(R(-np.pi / 2, [0, 1, 0]))  # mirrored: -X face down
-place([("bracket_left", l), ("bracket_right", r)], f"S6_main_front-dock-rail-end-brackets-buffer{D}_L-R.3mf")
+for scr, suffix in (("fhcs35", "_M3x35-FHCS"), ("shcs40", "_M3x40-SHCS-alt")):
+    l = trimesh.load(f"front_rail_end_bracket_buffer{D}_{scr}_left.stl"); l.apply_transform(R(np.pi / 2, [0, 1, 0]))    # +X (leg inner) face down
+    r = trimesh.load(f"front_rail_end_bracket_buffer{D}_{scr}_right.stl"); r.apply_transform(R(-np.pi / 2, [0, 1, 0]))  # mirrored: -X face down
+    place([("bracket_left", l), ("bracket_right", r)], f"S6_main_front-dock-rail-end-brackets-buffer{D}_L-R{suffix}.3mf")

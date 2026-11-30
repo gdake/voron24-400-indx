@@ -30,11 +30,10 @@ y=0; it=[]
 for n,m in [('rear_center_skirt_400',r),('front_skirt_a_400',fa),('front_skirt_b_400',fb)]:
     it.append((n,m,(r.extents[0]-m.extents[0])/2,y)); y+=m.extents[1]+G
 write3mf(OUT+'S7_main_400-skirts_1-rear-center_front-a-b.3mf',it)
-# Plate 2: 4 side skirts (3 upright + 1 turned 90)
-sa=load(O+'side_skirt_a_400_x2.stl'); sb=load(O+'side_skirt_b_400_x2.stl'); sb90=load(O+'side_skirt_b_400_x2.stl',90)
-it=[('side_skirt_a_400 #1',sa,0,0),('side_skirt_a_400 #2',sa,sa.extents[0]+G,0),('side_skirt_b_400 #1',sb,2*(sa.extents[0]+G),0),
-    ('side_skirt_b_400 #2',sb90,0,sa.extents[1]+G)]
-write3mf(OUT+'S7_main_400-skirts_2-sides-x4.3mf',it)
+# Plate 2: 2 side skirts: side a = RIGHT FRONT, side b = LEFT FRONT. LEFT REAR = gland version (own plate); RIGHT REAR = inlet version (pending parts).
+sa=load(O+'side_skirt_a_400_x2.stl'); sb=load(O+'side_skirt_b_400_x2.stl')
+it=[('side_skirt_a_400 (right front)',sa,0,0),('side_skirt_b_400 (left front)',sb,sa.extents[0]+G,0)]
+write3mf(OUT+'S7_main_400-skirts_2-sides-front-x2.3mf',it)
 # Plate 3: stock side fan supports x2 (unchanged part, not printed yet)
 fs=load(S+'side_fan_support_x2.STL')
 write3mf(OUT+'S7_main_400-skirts_3-side-fan-supports-x2.3mf',[('side_fan_support #1',fs,0,0),('side_fan_support #2',fs,fs.extents[0]+G,0)])
