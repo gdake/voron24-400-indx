@@ -31,12 +31,36 @@ From the A3 dock-layout thread (full text: build/A3/assembly-steps-for-build-thr
 3. Confirm the front-right frame mirrors the front-left. DONE (the builder 2026-11-27; screw/hole depth also measured OK). Only item 2 open; it can wait until the belts are on.
 DO NOT PRINT the old S6_main_front-dock-rail-end-brackets_L-R.3mf (any version): it is replaced by S6_main_front-dock-rail-end-brackets-buffer27_L-R.3mf (in Voron400-3mf and build/3mf). Print S6_main_front-dock-rail-end-brackets-buffer27_L-R_M3x35-FHCS (the builder's version; the _M3x40-SHCS-alt file is only for builders without 35 mm FHCS, and the no-suffix buffer27 file is obsolete, delete it from Voron400-3mf). Print only after the Stage 5b measurement confirms a 27 mm buffer.
 
-## Stage 3: Y axis and XY joints
+## Stage 2c: load frame nuts NOW (panels + later steps), while joints can be opened (updated 2026-12-01)
 
-1. Strip any Fysetc A/B drives and front idlers from the earlier start (kept as spares).
-2. LDO 60-75: rear (E) extrusion and rear frames, Y (C) extrusions with MGN9 rails, front frames, slide together. Rails top or bottom is a choice to confirm.
-3. Voron 96-100 / CL XY Joint guide: Fysetc CNC XY joints.
-4. Voron 101-106: X extrusion with the MGN12H 450 rail, flip gantry.
+Sources: panels build/panels/structural/README.md ("Slide-in nut loading"); everything else build/cad-model/notes/frame-tnut-loading.md (CAD v55 scan). Slide-in nuts can't pass each other: load each face in the order given. Positions are approximate; order matters. "From left" = from the left frame inner face; "from front" = from the front frame inner face. Verticals load from the top (caps off): first nut in ends up lowest.
+VERTICALS
+- Rear-left: LEFT face 11 M3 (panel) + 2 M5 (Pi box ears ~190 and ~55 mm below the frame top; keep panel nuts off those spots). BACK face 11 M3.
+- Rear-right: RIGHT face 11 M3, BACK face 11 M3.
+- Front-left / front-right: outer SIDE face 11 M3 each. (Front faces = door buffer, hammerheads later.)
+TOP
+- Top-left: LEFT face 8 M3 + 1 M5 (Pi box top bolt, ~447 from front; order front to back). TOP face 8 M3.
+- Top-right: RIGHT face 8 M3, TOP face 8 M3.
+- Top-rear: BACK face 8 M3, TOP face 8 M3, BOTTOM face 3 M5 (CPAP riser elbow, ~208 and ~222 from left, +1 spare).
+- Top-front: TOP face 8 M3.
+BOTTOM
+- Bottom-left / bottom-right, each: outer SIDE face 8 M3; TOP face 5 M5 (bed-raise brackets ~68/111 and ~408/448 from front, +1 spare); BOTTOM face M3, M5, M3 front to back (skirts + fan support).
+- Bottom-rear: BACK face 8 M3. TOP face, left to right: M3 (belt cover, if not fitted), 2 M5 (CPAP riser base ~215 from left, +spare), M3 (belt cover). INNER face, left to right: 1 M5 earth lug (~60-120), 2 M5 CPAP cradle (~141/171), 2 M5 Z-chain offcut (~353/378). BOTTOM face 6 M3 (skirts).
+- Bottom-front: BOTTOM face, left to right: M3, M3, M5, M5 (screen mount ~230/290 from left), M3, M3. TOP face 2 M3 at the ends (belt covers, if not fitted).
+Plus 1-2 spare M3 in every face you open. Later with roll-ins/hammerheads: door buffer (24 M3 front faces), deck edge clips, webcam, Link clips, thermistors. Bed-support nuts get loaded when the supports come out for the bed raise.
+Totals now: about 146 M3 for panels + 18 M3 and 27 M5 for other parts (plus spares). LABEL each extrusion with its counts (tape). Report any slot that already holds something.
+
+## Stage 3: Y axis and XY joints (LDO CNC AWD kit; updated 2026-12-01)
+
+Status (the builder 2026-12-01): all four AWD drive frames built; rear frames on the rear (E, 390) extrusion. Fysetc A/B drives and front idlers are spares, not used.
+Y parts: 2x 500 mm C extrusions, 2x MGN9 450 rails, mounted on the BOTTOM face (decided). Ref page renders: build/buildalong/ref/ldo-p-66..75.png.
+1. LDO p66: drop M3 T-nuts into the rail slot of each C extrusion, one per rail screw you'll use (every other rail hole is fine: about 11 per 450 rail).
+2. LDO p67: MGN9 450 rail on each, M3x8 SHCS, starting from the end holes. Rail 25 mm from each end (500 - 450 = centred lengthwise) and centred across the extrusion (MGN9 guide). Don't let the carriage slide off.
+3. LDO p68-69: at EACH end of each C extrusion, one M5 + one M3 T-nut in the slots the drive frame tabs bolt to, M5 nearest the end.
+4. LDO p70-73: front A frame on the LEFT extrusion's front end, front B on the RIGHT: M5x16 FHCS through the tab, belt clamp A/B with M3x16 FHCS. Tab face flush with the extrusion end (slide the rail back if needed). Belt passthrough ("surprised mouth") on the OUTER side. Snug only: these come out again for the Z belts. Front motor-shaft pulleys stay loose.
+5. LDO p74-75: slide each Y assembly into its rear drive frame; 2x M5x16 FHCS + belt clamp with 2x M3x16 FHCS; rear tab face flush with the extrusion end, passthrough outside. Check the Y carriages run the full length smoothly. Send a photo of both sides.
+6. XY joints (Fysetc CNC = ChaoticLab V2.0): bolt the CNC XY joints to the Y rail carriages per the ChaoticLab XY Joint Kit build guide (build-docs/03-Fysetc-CNC-kit-v2.0/ChaoticLab-V2.4-CNC-Parts-Kit-V2.0-build-guides/VORON 2.4 CNC XY Joint Kit). LDO p76 then sends you to the Voron manual gantry section.
+7. Voron 101-106: X beam = the 480 extrusion with the MGN12H 450 rail; join it to the XY joints.
 
 ## Stage 4: gantry into the frame (Voron 108-122)
 
@@ -119,7 +143,7 @@ Pi 5 + INDX Link Board enclosure (with E1.2; files build/A4/pi-enclosure/, base 
 1. Print base and lid in ABS/ASA (latest files, 10 mm pads).
 2. Heat-set inserts: 4x M2.5 (Pi standoffs), 3x M3 (Link Board), 4x M3 (lid corners).
 3. Fit the Pi 5 (USB end toward the bottom gland) and the Link Board (XT30 end toward the top), Link switch on USB.
-4a. Side panel (FINAL, the builder OK'd drilling): hold the printed box in place with its top flush with the frame top, mark the centre of each of the three pad slots, drill 6 mm (box alone pressed on the panel, or through the spacer slots). UPDATED 2026-11-30 (draft 12, separate spacers pi_link_spacers.stl): glue the round pass ring to the box floor around the 16 mm hole first; put a 20x20 spacer under each rear ear and the top spacer under the inside top bolt, between box and side panel; mount with 2x M5x20 through the ears and 1x M5x16 for the top bolt from inside the box, into T-nuts. Bolt the box on BEFORE the printer goes onto the shelf. When placing the printer, keep it square and check the ~7.6 mm gap between the box lid and the rack end upright.
+4a. Side panel (FINAL, the builder OK'd drilling): hold the printed box in place with its top flush with the frame top, mark the centre of each of the three pad slots, drill 6 mm (box alone pressed on the panel, or through the spacer slots). UPDATED 2026-11-30 (draft 12, separate spacers pi_link_spacers.stl): FIRST (CAD 2026-12-01, side-panel hole moved to Y 491 Z 520): drill a NEW 16 mm hole in the box floor, centre 52 mm down from the box's top end and 16 mm in from its rear (eared) outer wall; glue the pass ring there (file a flat if it binds on the upper ear spacer) and tape over the old hole; put a 20x20 spacer under each rear ear and the top spacer under the inside top bolt, between box and side panel; mount with 2x M5x18 through the ears (2 mm Al panel, no foam; was M5x20) and 1x M5x16 for the top bolt from inside the box, into T-nuts. Bolt the box on BEFORE the printer goes onto the shelf. When placing the printer, keep it square and check the ~7.6 mm gap between the box lid and the rack end upright.
 4b. Side panel cable hole (rev 2026-11-28 17:20Z; the back-panel pass is CANCELLED, back panel stays solid): with the box held in place as the drill guide, also mark through its 16 mm cable hole (box back, near the top front corner of the box) and drill 16 mm, about 95 mm forward of the left rear vertical's outer face and 40 mm below the frame top (CAD-checked: spans Z 524..540, above the gantry with position_max 380; drill once the box is printed).
 5. Sleeve gland on the left rear side skirt (Y 431, Z -90.6). Cut 0.65 m of 25 mm braided sleeve (~0.5 m routed), run it up the outside of the side to the box's bottom gland. Cables: Pi 5V 16 AWG, Link 24V 18 AWG, Pi-to-Octopus USB, screen HDMI and touch USB.
 6. Feed the INDX Link Cable and the webcam USB through the box hole and the side-panel hole into the chamber. Run them along the panel to the top-left extrusion, then rearward and across the top rear to the umbilical anchor (top rear, left of centre). Every bend gentler than a soup can (30 mm radius or more). Coil spare Link Cable loosely (40 mm radius or more). Webcam USB goes forward along the top-left to the camera at the front upper left. LABEL both ends: U6 "INDX LINK BOARD<->HEAD", U5 "USB CAM". Umbilical about 0.7 m; the CPAP hose comes up the rear riser (see CPAP steps in the fan list below).
@@ -189,8 +213,15 @@ Gates: XY homing repeatable within 0.05 mm; dock pickup within 0.2 mm.
 
 ## Stage 9: panels and exhaust port
 
+Structural 2 mm Al panels (OSH Cut, due ~Dec 18; notes build/panels/structural/final/ORDER-NOTES.md), on arrival before mounting:
+- Deburr every hole.
+- RIGHT panel: hand-countersink the 4 exhaust-plate holes around the 116 mm opening on the CHAMBER (inside) face, 90 deg, to about 6.2 mm, so an M3x6 FHCS (DIN 7991) sits flush. Test-fit a screw: the gantry sweeps past there. The 3 rear-edge hood holes stay plain (BHCS).
+- Earth-bond each panel: star washer under one panel bolt + green/yellow lead to the earth Wago. LABEL each lead (PE panel L/R/back/top).
+- Loctite 222 (purple, low strength) on the panel bolts.
+
+
 Exhaust port v3 rev D (built-in backdraft flap), RIGHT side panel (approved by the builder 2026-11-27; full README build/A13/exhaust-port/side-v3/README.md). Parts (ABS/ASA): A panel plate (grille face down, no supports), B hood (flange down, tree supports in cavity ceiling only), C backdraft flap (print notes in README). Mirror-specific: collar faces REAR on the right panel.
-Hardware: 16x M3 heat-set inserts (4 fan, 4 panel, 8 hood), 4x M3x30 SHCS + 4 washers (fan), 4x M3x8 FHCS (plate to panel; M3x10 would poke through), 8x M3x8 SHCS (hood), thin foam tape, ~60 mm of 1.75 mm filament (flap hinge pin), 4 in duct + clamp (blast gate in the duct run).
+Hardware: 16x M3 heat-set inserts (4 fan, 4 panel, 8 hood), 4x M3x30 SHCS + 4 washers (fan), 4x M3x6 FHCS (plate to 2 mm Al panel, updated 2026-12-01; was M3x8 for ACM), 8x M3x8 SHCS (hood), thin foam tape, ~60 mm of 1.75 mm filament (flap hinge pin), 4 in duct + clamp (blast gate in the duct run).
 1. Press all 16 inserts: fan inserts from the fan side (opposite the grille), panel inserts from the grille side, hood inserts into the 8 blind holes on the fan side.
 2. Right side ACM panel (3 mm ACM on 1.5 mm foam tape, lightly compressed; the builder 2026-11-28): cut a 116 mm round hole centred at printer Y 380, Z 420; drill 4x 3.4 mm holes at +-72 mm up/down/front/back from the centre, countersunk on the chamber side (lay the printed plate on the panel as a template). Chamfer the chamber-side edge of the big hole.
 3. Plate to the OUTSIDE of the panel with 4x M3x8 countersunk from inside the chamber; heads flush or below.
@@ -202,7 +233,7 @@ Hardware: 16x M3 heat-set inserts (4 fan, 4 panel, 8 hood), 4x M3x30 SHCS + 4 wa
 9. Once the gantry is in: straightedge across the right frame face at a couple of gantry heights; nothing on the gantry ends may rub the panel plane.
 (Old back-panel exhaust steps are dropped.)
 
-PTFE entry plate in the top panel (CAD hub, centred outlet chosen by the builder; details build/feed-entry/README.md):
+PTFE entry plate in the top panel (CAD hub, centred outlet chosen by the builder; details build/feed-entry/README.md): UPDATED 2026-12-01 for 2 mm Al top: now ONE printed part screwed into M3 threads tapped in the top panel, see build/feed-entry/al2 (supersedes the steps below where they differ). All 2 mm Al panel cutouts: build/cad-model/notes/panel-cutouts-al2.md.
 1. In the 3 mm top panel cut an 80 x 14 mm obround slot, long side left-right, centred 280 mm from the LEFT frame outer face and 238 mm from the FRONT frame outer face (measure from the frame, not the panel edge). Drill 2x 3.4 mm holes on the slot axis, 46 mm each side of centre.
 2. Bottom plate under the panel with its tongue up in the slot, top plate on top, 2x M3x12 into the trapped nuts. Snug only (acrylic).
 3. Feed each PTFE up through its hole from inside, in tool order, T0 at the dimple end (left), before the tubes go into the drybox buffer. Label each tube with its tool number at both ends.

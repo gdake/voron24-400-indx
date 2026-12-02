@@ -1,0 +1,28 @@
+# Electronics bay layout v6 (Fusion stage 4 v18 = v6.2, component "Bay layout study")
+
+2026-11-28. Model mm (printer = model + 75 in X/Y). Full block list on the desktop PC: C:\c\voron-cad\bay_layout_study_v6_positions.txt; STEP bay_layout_study_v6.step.
+
+## Bed lead deck hole
+- D20 (fit a grommet), centre 240 mm from the RIGHT inside frame face, 12 mm forward of the REAR frame inner face (280 mm from the left inside face). Model X 147, Y 415; printer X 222, Y 490.
+- 20 mm right of frame centre: just clears the Z chain lower mount above the deck (5.8 mm). (The 8 mm to the CPAP blower below was the old block; the real blower is further left, see v6.3.)
+- Leads lie flat on the deck from the bed edge to the hole (the gantry rear wiring dips to ~20 mm above the deck at the lowest gantry position).
+- Bed edge holes (the builder, seen from behind: ground far right): GND ~81 mm from the bed's left edge, FUSE ~152, spare ~309 (unconfirmed reading). Lead allowance: ground ~300 mm, heater ~150 mm.
+- Below the deck: heater + ground go east along the rear, then down the right to the SSR LOAD 2 and the N/PE Wagos. TB goes forward between the CPAP and the LOP to the Octopus thermistor edge (right long edge).
+
+## DIN rails (2 x 500 mm)
+- Rail 1: LRS-350 200 + Octopus 168 + mains Wagos 90 = 458 (v6.2)
+- Rail 2: LOP holder 100 + SSR 88 + RS-25 70 = 258 (242 spare)
+- Bond EVERY rail segment to PE (ring-lug jumper to the PE Wago). DC 0V star Wago on a printed non-conductive base, not on metal.
+- Mains Wagos (v6.2): 4x 221-415 on 221-500 carriers, front to back L, N, PE1, PE2 (PE1+PE2 bridged), rail model X 342..377, Y 234..324. 0V star = 1x 221-413 on an isolated printed base.
+
+## Wire channels (3 x 500 mm, 26 x 23), hanging from the deck; no channel shares mains and LV
+- Ch 1, LV left: 346
+- Ch 2, mains: front 265 + right 131 (v6.1, ends before the rear outlet fan band)
+- Ch 3, DC: right of the Octopus 221 + from the LOP DC end 49
+- Motor leads stay in sleeves (left lane, rear sleeves A/B). Offcuts 154 + 230 could make a motor channel.
+- PE (v6.2): two daisy chains (rail 1 pieces -> PE1, rail 2 pieces -> PE2), ~1.23 m total; order ~1.4 m green/yellow.
+
+## v6.3 (Fusion stage 4 v27, 2026-11-28): real CPAP blower + printed riser
+- CPAP blower is the real BTT WS7040 (70 mm round, 38 tall), not the old 124 mm block. It hangs inlet down in a printed cradle bolted to the rear bottom 2020's front slot (fans thread, build/A13/cpap-bay/README.md). Model: axis X 31.6, Y 384.0, Z -82.9..-45.0; outlet elbow spigot up on the riser axis (X 82, Y 406.45) to Z -34.3, into the 28 mm deck hole and the printed riser base (build/A13/cpap-riser/printed/README.md).
+- CPAP driver board block moved 6.4 mm left to model X -51.4..-11.4 (printer 23.6..63.6) to clear the cradle ring: ring 3.2 mm, blower 8.0, Z motor mount 14.0, LV channel 2.0 (Y, unchanged).
+- Deck: top Z -38.1 (flush with the bottom extrusions), underside -42.1 in the model (the builder's coroplast is 4.3, so -42.4 real); rear edge 0.5 mm in front of the rear extrusion. Deck supports are not modelled; check the rear extrusion's front slot at printer X 70..125 for the cradle.

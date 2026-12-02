@@ -95,3 +95,4 @@ corner end has a 22 x 22 notch in the top corner. Inlet centre ~44 mm from the c
 - Load check: bed 1 kW (8.3 A at 120 V) + LOP-600 + LRS-350 can approach ~13 A, so the inlet/switch must carry a 15 A rating at 125 V (UL/cUL marking), not only 10A 250V IEC. Check A for a UL 15A mark too.
 Thursday checks for the builder: B's markings (inlet, switch, fuse drawer: UL/cUL, 15A 125V); A's UL rating; B flange outline W x H + hole positions; right-angle C13 cord head size + cord exit direction.
 - the builder 2026-11-29: A's ad photos show 15A 250V moulded on the back; he confirms Thursday. If confirmed, A is fine on the 15 A circuit (with the Eaton fuse holder).
+- Cord ARRIVED 2026-12-02: Monoprice P/N 7685, NEMA 5-15P to RIGHT-ANGLE C13, 14 AWG SJT, 15 A 125 V, 10 ft. Still need its C13 head size + which way the cord leaves the head (for inlet orientation; lead it down or rearward in the 65 mm Qidi gap).

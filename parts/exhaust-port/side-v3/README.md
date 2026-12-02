@@ -14,7 +14,7 @@ The parts are mirror-specific: the collar must face the rear when the hood is on
 ## Hardware
 - 16x M3 heat-set inserts (standard Voron M3x5x4): 4 fan, 4 panel, 8 hood.
 - 4x M3x30 SHCS + 4x M3 washers: fan to plate.
-- 4x M3x8 countersunk (FHCS): plate to panel, from inside the chamber (stack = 3 mm panel + 1.5 mm foam tape lightly compressed, ~4.2-4.5 mm).
+- 4x M3x6 countersunk (DIN 7991 FHCS): plate to panel, from inside the chamber through the 2 mm aluminium panel (rev E; was M3x8 through 3 mm ACM + foam).
 - 8x M3x8 SHCS: hood to plate.
 - Foam tape (thin): a strip under the hood floor where it rests on the panel behind the plate, and optionally a gasket between the hood flange and the plate.
 - ~60 mm of 1.75 mm filament (ABS/PETG) as the damper hinge pin.
@@ -23,7 +23,10 @@ The parts are mirror-specific: the collar must face the rear when the hood is on
 ## Placement (printer coordinates)
 Fan centre at printer Y 380, Z 420 on the right side panel. Plate outer face at X 486.2 (3 mm ACM side panel on 1.5 mm foam tape, the builder 2026-11-27). Plate Y 300..460, Z 324..516. Hood to Y 532, X 541.2. Collar = project-standard 4in male spigot (OD 105.3 at base tapering to 101.8 at tip, ID 94, 37 long, no bead), centre Y 479, Z 420, tip at X 578.2. The damper flap swings up to ~23 mm past the tip (to X ~601).
 
-## Panel cutouts (right side panel, 3 mm ACM, + foam tape)
+## Rev E (2026-12-01): 2 mm aluminium side panel
+The side panels are now 2.0 mm 5052 aluminium bolted straight to the frame (no foam), so the plate sits on the panel face at printer X 484.0 (was 486.2) and everything moves 2.2 mm inward. The panel's rear bolt row (Y 512) has M3 BHCS heads + washers on the outside at Z 333.15, 409.4 and 485.65, right under the hood floor. **Hood rev E** adds three D9 x 2.5 relief pockets in the hood floor at those spots, with a D12 x 2 boss inside the cavity over each so the floor skin stays 2.5 mm; the bottom one breaks out of the hood's lower edge as a notch. Plate (A) and flap (C) are unchanged. Panel cutouts are cut by the panel maker from build/cad-model/notes/panel-cutouts-al2.md (90 deg countersinks, D6.2, chamber side).
+
+## Panel cutouts (original 3 mm ACM plan, superseded by rev E)
 - 116 mm round hole centred at Y 380, Z 420. Chamfer or round the chamber-side edge.
 - 4x 3.4 mm holes, countersunk on the chamber side, at (dY, dZ) = (0, +72), (0, -72), (+72, 0), (-72, 0) from the hole centre. Use a drilling template: lay the printed plate on the panel and mark through.
 

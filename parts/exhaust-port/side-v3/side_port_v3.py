@@ -30,7 +30,7 @@ L=152.0                        # hood rear outer end (local X) -> printer Y 532 
 XC=99.0                        # collar centre (local X) -> printer Y 479
 COL_OD,COL_ID,COL_H=105.3,94.0,37.0   # project 4in male spigot standard: OD 105.3 at base tapering to 101.8 at tip, 37 long, no bead (hood wall is the stop)
 COL_TIP=101.8
-PANEL_SCREWS=[(0,72.0),(0,-72.0),(72.0,0),(-72.0,0)]           # M3x8 countersunk from inside the chamber (through 1.5 mm foam + 3 mm panel), flush
+PANEL_SCREWS=[(0,72.0),(0,-72.0),(72.0,0),(-72.0,0)]           # rev E: M3x6 DIN 7991 FHCS from inside the chamber through the 2 mm Al panel (was M3x8 through foam + 3 mm ACM), flush
 HOOD_SCREWS=[(-71.0,45.0),(-71.0,-45.0),(-40,90.5),(-40,-90.5),(30,90.5),(30,-90.5),(70,90.5),(70,-90.5)]
 # ---- Part A: panel plate with flush grille (grille face level with the panel's inner face side, i.e. Y=0)
 plate=box(-PX,0,-PZ, PX,PT,PZ)
@@ -85,6 +85,15 @@ for (x,z) in HOOD_SCREWS: hood=cut(hood, cylY(x,PT-1,z,1.7,6))
 for (x,z) in PANEL_SCREWS:
     if -HXF-T < x < PX and abs(z) < HZ+T and not (-HXF<=x and abs(z)<HZ): hood=cut(hood, cylY(x,PT-1,z,4.5,6))
 hood=cut(hood, box(-HXF-T-1,PT+FAN_T+4,-HZ+8, -HXF+1,PT+FAN_T+12,-HZ+16))   # fan lead exit, front wall
+# Rev E (2026-12-01, 2 mm aluminium side panel, no foam): relief pockets in the hood floor for the side panel's rear-row
+# M3 BHCS heads + washers (k 1.65 + 0.5) at printer Y 512, Z 333.15 / 409.4 / 485.65 (pre-mirror local X 132,
+# Z -86.85 / -10.6 / 65.65). Pocket D9 x 2.5 from the panel face; a D12 x 2 boss inside the cavity keeps a 2.5 mm skin.
+# The bottom pocket sits under the hood's bottom wall and breaks out of its lower edge as a notch.
+ROW_X=512.0-380.0
+ROW_Z=[333.15-420.0, 409.4-420.0, 485.65-420.0]
+for z in ROW_Z:
+    hood=fuse(hood, common(cylY(ROW_X,T-0.01,z,6.0,2.01), box(PX,T-0.02,-HZ, L-T,T+2.0,HZ)))
+    hood=cut(hood, cylY(ROW_X,-1,z,4.5,1+2.5))
 from OCP.gp import gp_Trsf, gp_Ax2 as _A2
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 def mirrorX(sh):
