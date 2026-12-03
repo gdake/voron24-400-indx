@@ -24,8 +24,8 @@ This repo holds everything made for the build: original printed parts (STEP, STL
 |---|---|
 | [`docs/`](docs) | Build sequence, dock rail assembly, dock layout, wiring plan and diagrams, fan/exhaust plan, Pi setup, firmware flashing, sensorless homing, commissioning runbook |
 | [`bom/`](bom) | Shopping list, shortfall vs. the stock Voron BOM, wiring parts |
-| [`parts/`](parts) | Original and modified printed parts: dock rail + door buffer, 400 skirts (with keystone gland and 7in screen mount), exhaust ports, CPAP bay cradle and riser, Pi enclosure, JFLO Z-chain ends, PTFE feed entry, drybox inserts |
-| [`panels/`](panels) | Panel drawings (DXF/PDF) for the 400 |
+| [`parts/`](parts) | Original and modified printed parts: dock rail + door buffer, 400 skirts (with keystone gland and 7in screen mount), exhaust ports, CPAP bay cradle and riser, Pi enclosure, JFLO Z-chain ends, PTFE feed entry, drybox inserts, Arducam B0205 chamber camera case |
+| [`panels/`](panels) | Panel and door drawings (DXF/PDF) for the 400 |
 | [`plates/`](plates) | Print-ready OrcaSlicer 2.5.2 3MF plates in build order (P1S ABS profile) + generator |
 | [`config/`](config) | `printer.cfg`, INDX config and homing, PRINT_START, dock layout includes, sensorless homing, Octopus Kalico build config, Moonraker |
 | [`pi-setup/`](pi-setup) | Pi 5 setup scripts (base system, KIAUH/Kalico, Beacon + INDX add-ons) |

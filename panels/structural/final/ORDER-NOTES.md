@@ -19,3 +19,5 @@ Hood rev E (CAD 2026-12-01) has 3 head pockets D9x2.5 at rear-row holes; plate c
 
 DECISION 2026-12-02: order with NO countersinks (keeps OSH Cut standby pricing). the builder hand-countersinks the 4 exhaust holes on the INSIDE face after delivery: 90°, to Ø6.2 (DIN 7991 head flush; check with a screw).
 2026-12-02: spacers dropped from order (rec). If joints protrude: hardware-store 3/4x1/16 in Al flat bar drilled to panel, or shave only non-functional walls; no printed spacers.
+ORDERED 2026-12-02 01:46 UTC: OSH Cut standby, $191.87, 4 panels (final DXFs, no countersinks, no spacers). ETA <= Dec 18 incl shipping.
+2026-12-02 CHANGE after order: top entry-plate holes (X156/248,Y200) should be 3.4 clearance; panel was ordered with 2.5 -> drill both out to 3.4-3.5 mm by hand on arrival.

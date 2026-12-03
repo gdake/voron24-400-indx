@@ -49,7 +49,7 @@ These come out anyway for the bed raise, so their ends are open then. Load them 
 | Top-rear, BOTTOM face | 2 (+1 spare) | M5 | CPAP riser down-elbow | X ~150 and ~164 | Load now |
 | Top-left, OUTER (left) face | 1 | M5 | Pi box top pad, through the side panel | Y ~429 | Load now (shares the slot with panel nuts) |
 | Top-front, FRONT face | 6 | M3 | door buffer | X -20 / 70 / 130 / 274 / 334 / 424 | Later OK |
-| Top-front BOTTOM face + top-left INNER face, near the front-left corner | 2 + 2 | M3 | webcam bracket (design waits on the builder's calipers) | X ~-40..0 / Y ~-20..20 | Later OK (roll-in) |
+| Top-front BOTTOM face | 2 | M3 | webcam bracket (designed 12-02, build/camera-b0205) | X -9 and 25 | Later OK (roll-in) |
 | Top-left INNER or BOTTOM face | 2 | M3 | Link Cable clips from the side hole forward | Y ~300-490 | Later OK (roll-in) |
 | Top-rear INNER face | 1 | M3 | chamber_top thermistor T0 | anywhere | Later OK |
 

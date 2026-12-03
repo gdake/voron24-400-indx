@@ -52,13 +52,14 @@ Totals now: about 146 M3 for panels + 18 M3 and 27 M5 for other parts (plus spar
 
 ## Stage 3: Y axis and XY joints (LDO CNC AWD kit; updated 2026-12-01)
 
-Status (the builder 2026-12-01): all four AWD drive frames built; rear frames on the rear (E, 390) extrusion. Fysetc A/B drives and front idlers are spares, not used.
+Status (the builder 2026-12-02): 390 rear E fitted, gantry width fixed. (2026-12-01): all four AWD drive frames built; rear frames on the rear (E, 390) extrusion. Fysetc A/B drives and front idlers are spares, not used.
+REAR E MUST BE 390 (LDO rule: size minus 10). the builder's had a 410 fitted (gantry measured 580, won't fit between the uprights); 2026-12-02 he cuts a 390 from spare 2020 (square, deburred, ends tapped M5 if the 410's ends were). Check after: 560 +-1 mm across the outer edges of the belt-clamp tabs, ~328 mm of bar visible between the rear plates. Neither the 410 nor the builder's 380 is used anywhere else in the plan. Z rails sit on the uprights' FRONT/BACK faces (front rails face back, rear face front).
 Y parts: 2x 500 mm C extrusions, 2x MGN9 450 rails, mounted on the BOTTOM face (decided). Ref page renders: build/buildalong/ref/ldo-p-66..75.png.
 1. LDO p66: drop M3 T-nuts into the rail slot of each C extrusion, one per rail screw you'll use (every other rail hole is fine: about 11 per 450 rail).
 2. LDO p67: MGN9 450 rail on each, M3x8 SHCS, starting from the end holes. Rail 25 mm from each end (500 - 450 = centred lengthwise) and centred across the extrusion (MGN9 guide). Don't let the carriage slide off.
-3. LDO p68-69: at EACH end of each C extrusion, one M5 + one M3 T-nut in the slots the drive frame tabs bolt to, M5 nearest the end.
-4. LDO p70-73: front A frame on the LEFT extrusion's front end, front B on the RIGHT: M5x16 FHCS through the tab, belt clamp A/B with M3x16 FHCS. Tab face flush with the extrusion end (slide the rail back if needed). Belt passthrough ("surprised mouth") on the OUTER side. Snug only: these come out again for the Z belts. Front motor-shaft pulleys stay loose.
-5. LDO p74-75: slide each Y assembly into its rear drive frame; 2x M5x16 FHCS + belt clamp with 2x M3x16 FHCS; rear tab face flush with the extrusion end, passthrough outside. Check the Y carriages run the full length smoothly. Send a photo of both sides.
+3. LDO p68-69: at EACH end of each C extrusion, one M5 + one M3 T-nut (M5 nearest the end) on the face OPPOSITE the rail (p68) AND in the rail slot outboard of the rail end (p69): 4 pairs per extrusion, 8 total.
+4. LDO p70-73: front A frame on the LEFT extrusion's front end, front B on the RIGHT: belt clamp A/B on top of the tab, then 1x M5x16 FHCS + 1x M3x16 FHCS down through the clamp's countersinks and the plain tab holes into the T-nuts (the tab itself is NOT countersunk). Tab face flush with the extrusion end (slide the rail back if needed). Belt passthrough ("surprised mouth") on the OUTER side. Snug only: these come out again for the Z belts. Front motor-shaft pulleys stay loose.
+5. LDO p74-75: slide each Y assembly into its rear drive frame; same as the front: belt clamp on the tab, 1x M5x16 + 1x M3x16 FHCS per frame through the clamp (LDO's 'x2' counts both rear frames); rear tab face flush with the extrusion end, passthrough outside. Check the Y carriages run the full length smoothly. Send a photo of both sides.
 6. XY joints (Fysetc CNC = ChaoticLab V2.0): bolt the CNC XY joints to the Y rail carriages per the ChaoticLab XY Joint Kit build guide (build-docs/03-Fysetc-CNC-kit-v2.0/ChaoticLab-V2.4-CNC-Parts-Kit-V2.0-build-guides/VORON 2.4 CNC XY Joint Kit). LDO p76 then sends you to the Voron manual gantry section.
 7. Voron 101-106: X beam = the 480 extrusion with the MGN12H 450 rail; join it to the XY joints.
 
@@ -147,6 +148,7 @@ Pi 5 + INDX Link Board enclosure (with E1.2; files build/A4/pi-enclosure/, base 
 4b. Side panel cable hole (rev 2026-11-28 17:20Z; the back-panel pass is CANCELLED, back panel stays solid): with the box held in place as the drill guide, also mark through its 16 mm cable hole (box back, near the top front corner of the box) and drill 16 mm, about 95 mm forward of the left rear vertical's outer face and 40 mm below the frame top (CAD-checked: spans Z 524..540, above the gantry with position_max 380; drill once the box is printed).
 5. Sleeve gland on the left rear side skirt (Y 431, Z -90.6). Cut 0.65 m of 25 mm braided sleeve (~0.5 m routed), run it up the outside of the side to the box's bottom gland. Cables: Pi 5V 16 AWG, Link 24V 18 AWG, Pi-to-Octopus USB, screen HDMI and touch USB.
 6. Feed the INDX Link Cable and the webcam USB through the box hole and the side-panel hole into the chamber. Run them along the panel to the top-left extrusion, then rearward and across the top rear to the umbilical anchor (top rear, left of centre). Every bend gentler than a soup can (30 mm radius or more). Coil spare Link Cable loosely (40 mm radius or more). Webcam USB goes forward along the top-left to the camera at the front upper left. LABEL both ends: U6 "INDX LINK BOARD<->HEAD", U5 "USB CAM". Umbilical about 0.7 m; the CPAP hose comes up the rear riser (see CPAP steps in the fan list below).
+6b. Camera (Arducam B0205, CAD 2026-12-02, full steps build/camera-b0205/README.md): (1) reflow the 6 IR LEDs flush to the board one at a time, trim leads on the back; (2) board into the printed shell with 4x M2.5x8; (3) bracket onto the case with 2x M3x6 SHCS from inside into the inserts (M3x6 ONLY, longer hits the extrusion); (4) 2x M3 roll-in T-nuts in the BOTTOM slot of the top-front 2020, about 49 and 83 mm from the left frame inner face; bracket tab up into them with 2x M3x10 BHCS; (5) USB cable flat to the left frame, then rearward along the top-left 2020's inner face to the side hole (~0.57 m; ~0.8 m to the Pi). LABEL both ends U5 "USB CAM".
 7. Close the lid (4x M3); the lid hole sits over the Pi fan.
 
 Fan hardware to mount before E8 (from the fan thread, full plan build/A13/fans-exhaust-filtration-plan.md):
@@ -218,6 +220,7 @@ Structural 2 mm Al panels (OSH Cut, due ~Dec 18; notes build/panels/structural/f
 - RIGHT panel: hand-countersink the 4 exhaust-plate holes around the 116 mm opening on the CHAMBER (inside) face, 90 deg, to about 6.2 mm, so an M3x6 FHCS (DIN 7991) sits flush. Test-fit a screw: the gantry sweeps past there. The 3 rear-edge hood holes stay plain (BHCS).
 - Earth-bond each panel: star washer under one panel bolt + green/yellow lead to the earth Wago. LABEL each lead (PE panel L/R/back/top).
 - Loctite 222 (purple, low strength) on the panel bolts.
+- TOP panel: drill the 2 small entry-plate holes beside the 80x14 PTFE slot out from 2.5 to 3.4-3.5 mm (9/64 in bit) for the through-bolted printed entry pair (2026-12-02; this replaces tapping M3 there).
 
 
 Exhaust port v3 rev D (built-in backdraft flap), RIGHT side panel (approved by the builder 2026-11-27; full README build/A13/exhaust-port/side-v3/README.md). Parts (ABS/ASA): A panel plate (grille face down, no supports), B hood (flange down, tree supports in cavity ceiling only), C backdraft flap (print notes in README). Mirror-specific: collar faces REAR on the right panel.
@@ -233,7 +236,7 @@ Hardware: 16x M3 heat-set inserts (4 fan, 4 panel, 8 hood), 4x M3x30 SHCS + 4 wa
 9. Once the gantry is in: straightedge across the right frame face at a couple of gantry heights; nothing on the gantry ends may rub the panel plane.
 (Old back-panel exhaust steps are dropped.)
 
-PTFE entry plate in the top panel (CAD hub, centred outlet chosen by the builder; details build/feed-entry/README.md): UPDATED 2026-12-01 for 2 mm Al top: now ONE printed part screwed into M3 threads tapped in the top panel, see build/feed-entry/al2 (supersedes the steps below where they differ). All 2 mm Al panel cutouts: build/cad-model/notes/panel-cutouts-al2.md.
+PTFE entry plate in the top panel (CAD hub, centred outlet chosen by the builder; details build/feed-entry/README.md): UPDATED 2026-12-01 for 2 mm Al top: now a printed through-bolted entry pair (holes beside the slot drilled to 3.4-3.5 mm, see the panel-arrival steps), see build/feed-entry/al2 and build/panels/structural/final/ORDER-NOTES.md (supersedes the steps below where they differ). All 2 mm Al panel cutouts: build/cad-model/notes/panel-cutouts-al2.md.
 1. In the 3 mm top panel cut an 80 x 14 mm obround slot, long side left-right, centred 280 mm from the LEFT frame outer face and 238 mm from the FRONT frame outer face (measure from the frame, not the panel edge). Drill 2x 3.4 mm holes on the slot axis, 46 mm each side of centre.
 2. Bottom plate under the panel with its tongue up in the slot, top plate on top, 2x M3x12 into the trapped nuts. Snug only (acrylic).
 3. Feed each PTFE up through its hole from inside, in tool order, T0 at the dimple end (left), before the tubes go into the drybox buffer. Label each tube with its tool number at both ends.
@@ -244,6 +247,14 @@ Door buffer (before hanging the doors; print only after Stage 5b confirms 27 mm,
 2. Drop 24 M3 hammerhead T-nuts into the front frame slots: 6 per vertical, 6 across the top, 6 across the bottom.
 3. Fit the four corners first, then the four middles (half-laps overlap the corners); slot ribs on the back locate each piece. M3x10 SHCS through the counterbored holes from the front, snug evenly.
 4. Hang the stock printed hinges and latches (their slot keys drop into pockets in the buffer face, so they sit flat) on the inserts with their M3x8 (M3x10 also fits for more grip), then the doors. Check the ~4 mm rail-to-door gap.
+
+Front doors (acrylic, plan build/doors/README.md; ordered 2026-12-02 from SendCutSend, 2x clear 3.0 mm 266.5 x 603, R3 corners):
+0. ON ARRIVAL: leave the film on and check both doors for cracks, chips and crazing, especially at the corners and edges. Send a photo and report any damage straight away.
+1. Sand the router-tab nubs flush (fine paper, light strokes, keep the edge square). Peel the film from the inner face only where parts go, then clean those spots with IPA.
+2. VHB the stock hinges (6) and handles (2a + 2b) to the door's INNER face. Hinges line up with the buffer inserts at X -68 / 472, Z -25 / 256.9 / 539; latches at X 202, Z -48 / 562. Dry-fit on the buffer first and mark the spots before peeling the VHB liner.
+3. Magnets 3x6: 2 per latch and 1 per handle. CHECK POLARITY before gluing: each pair must attract when the door closes. Mark the attracting faces with a marker first.
+4. Let the VHB cure 24 h before hanging the doors or loading the hinges.
+5. Hang the doors (buffer step 4). Test a strip of 1.5 mm foam seal on the closing face, then confirm the magnets still pull the doors shut and hold them. If they don't, drop the seal or use thinner foam.
 
 ## Then
 
