@@ -26,3 +26,15 @@
 - CPAP blower is the real BTT WS7040 (70 mm round, 38 tall), not the old 124 mm block. It hangs inlet down in a printed cradle bolted to the rear bottom 2020's front slot (fans thread, build/A13/cpap-bay/README.md). Model: axis X 31.6, Y 384.0, Z -82.9..-45.0; outlet elbow spigot up on the riser axis (X 82, Y 406.45) to Z -34.3, into the 28 mm deck hole and the printed riser base (build/A13/cpap-riser/printed/README.md).
 - CPAP driver board block moved 6.4 mm left to model X -51.4..-11.4 (printer 23.6..63.6) to clear the cradle ring: ring 3.2 mm, blower 8.0, Z motor mount 14.0, LV channel 2.0 (Y, unchanged).
 - Deck: top Z -38.1 (flush with the bottom extrusions), underside -42.1 in the model (the builder's coroplast is 4.3, so -42.4 real); rear edge 0.5 mm in front of the rear extrusion. Deck supports are not modelled; check the rear extrusion's front slot at printer X 70..125 for the cradle.
+
+## v6.4 DRAFT (2026-12-03): bed supports stay LOW (no +20 raise)
+Supports in the frame plane: model X -133..387, Y -13.25..6.75 and 325..345, Z -58.1..-38.1. They cut through the v6
+one-piece deck, so the deck becomes 3 pieces between them (build/cad-model/deck/README.md, deck_3piece_v2), top -38.1,
+real underside -42.4. Changes vs v6.3 (model coords; pending the builder's deck pick):
+- LRS-350 + its DIN rail + PE lug: dZ -10 (rail on 10 mm spacers), dY -2. Top -59.8, 1.7 under the front support.
+- LOP-600 + DIN + PE lug: dZ -10, dY -1.5. Bottom -114.8. Set it to 52 V before the bottom panel goes on.
+- Mains Wago rail + Wagos + PE lug: dY -1 (rail 2.0 from the rear support).
+- CPAP driver board: dZ -18 (top -60.3).
+- LV-left channel: Y 9..318. Lanes that cross a support dip under it (~Z -60..-65).
+- Screen cable: stay below Z -94.3 under the LRS-350 terminals (X 73..98, Y -113..-55).
+Offline check: C:\c\voron-cad\checks\bay_low_check.py (the desktop PC).
