@@ -87,6 +87,20 @@ Z chain (CAD thread, full placement build/zchain/placement.md; JFLO 15x15; the b
 
 **BED HEIGHT CHECK (added 2026-11-29, do at end of Stage 4 with gantry + one INDX tool on):** CAD estimate says the nozzle bottoms out ~9-10 mm ABOVE the PEI because the builder's bed extrusions sit in the frame plane. Hand-lower the gantry until the Z carriages stop, measure nozzle tip to PEI at all 4 corners, then raise the bed by (largest gap + 5 mm) by raising the bed extrusions on brackets (CAD part; bed screws are under the magnet, do NOT cut it). The deck then gets trimmed to fit inside the 520x520 opening and rides up with the crossmembers, with edge clips in the rail slots. Deck cut plan READY: build/cad-model/deck/README.md + deck_trimmed_519_v1.png (519x519, Z-belt corner notches, CPAP D28, support M5 holes, edge clips; bed-lead D20 and Z-chain D25 provisional). DXF in OneDrive Downloads\voron-cad\deck\. Don't change the bed before this measurement. No mechanical Z endstop (Z homes on the INDX load cell).
 
+**DECK v3 (the builder picked the 3-piece deck 2026-12-04; CAD build/cad-model/deck/README.md, deck_3piece_v3.dxf/png):** three 4.3 mm coroplast pieces between the frame rails and the low bed supports, tops flush with the rail tops, flutes front to back. Held by 31 printed ledge clips (27 normal + 4 short over the LRS/LOP DIN rails), each M3x8 BHCS + M3 T-nut in the inner side slot of a rail or support. The MIDDLE piece is trapped under the bed: it goes in and out from below.
+  D1. Before cutting: hold each corner of the front and rear pieces against the real Z drive and check the notch fits.
+  D2. Mount the LRS-350 and LOP-600 DIN rails on FULL 10 mm spacers (the short clips clear them by only 1.4 mm).
+  D3. Mains Wago DIN rail: its rear deck screw is now at uv (492.5, 366).
+  D4. Foil tape, shiny side UP, on the deck top inside the bed outline. No heater insulation.
+  D5. Drill four 6 mm blower-lead holes at uv (33, 42), (475.8, 42), (33, 475.75), (475.8, 475.75).
+
+**BED BLOWERS rev A (CAD build/bed-blowers/README.md):** 4x 24V 5015 on the bed-support ends beside the bed. Printing waits on the builder's caliper + handedness check of one blower (decides which hood set).
+  B1. Tray: 2x M3x8 FHCS down into T-nuts in the support's TOP slot.
+  B2. Hood: 2x M3x8 FHCS up through the tray.
+  B3. Blower inlet UP, outlet against the hood opening; a few dabs of high-temp RTV.
+  B4. Leads drop ~20 mm through the 6 mm deck holes, then follow the Z-motor leads to Octopus FAN4 (2 pairs, VIN): left corners along the 54V motor lane, front-right along the front-rail inner-slot lane, rear-right with sleeve A under the CPAP. Keep them OUT of the mains lanes. LABEL both ends of every blower lead (e.g. BF1-BF4 by corner).
+  Commissioning: run the SSR soak tests with the blowers ON.
+
 Gantry wiring rule (A4/CAD 2026-11-28): the AWD rear motor leads coming off the Z chain run on top of or behind the rear gantry extrusion (printer Y 498 or more) and are tied there. Nothing may hang down into the rear band behind the gantry (CPAP hose and umbilical clearance). LABEL both ends of each motor lead (M1-M8).
 
 ## Stage 4b: narrow CPAP duct dry fit (the builder 2026-11-28; plate DUCT-FIT-TEST_Alx3dp-3.1_lower-upper_PLA, printing now)
@@ -256,7 +270,7 @@ Door buffer (before hanging the doors; print only after Stage 5b confirms 27 mm,
 3. Fit the four corners first, then the four middles (half-laps overlap the corners); slot ribs on the back locate each piece. M3x10 SHCS through the counterbored holes from the front, snug evenly.
 4. Hang the stock printed hinges and latches (their slot keys drop into pockets in the buffer face, so they sit flat) on the inserts with their M3x8 (M3x10 also fits for more grip), then the doors. Check the ~4 mm rail-to-door gap.
 
-Front doors (acrylic, plan build/doors/README.md; ordered 2026-12-02 from SendCutSend, 2x clear 3.0 mm 266.5 x 603, R3 corners):
+Front doors (acrylic, plan build/doors/README.md; SendCutSend 2x clear 3.0 mm 266.5 x 603, R3 corners; ARRIVED 2026-12-04, stored flat with film on until the door buffer is up; steps 1-5 need the printed buffer for the dry fit):
 0. ON ARRIVAL: leave the film on and check both doors for cracks, chips and crazing, especially at the corners and edges. Send a photo and report any damage straight away.
 1. Sand the router-tab nubs flush (fine paper, light strokes, keep the edge square). Peel the film from the inner face only where parts go, then clean those spots with IPA.
 2. VHB the stock hinges (6) and handles (2a + 2b) to the door's INNER face. Hinges line up with the buffer inserts at X -68 / 472, Z -25 / 256.9 / 539; latches at X 202, Z -48 / 562. Dry-fit on the buffer first and mark the spots before peeling the VHB liner.

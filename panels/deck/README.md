@@ -1,4 +1,26 @@
-# Deck v2 DRAFT: three pieces between the low bed supports (2026-12-03, CAD thread)
+# Deck v3: three pieces between the low bed supports (the builder picked 2026-12-04, CAD thread)
+
+Same pieces as v2 below (top flush with the rail tops, model Z -38.1; 4.3 mm coroplast; flutes front to back).
+Files: deck_3piece_v3.dxf (R2010, mm 1:1) + deck_3piece_v3.png, make_deck_v3.py (`python make_deck_v3.py OUT clip/deck_clip_x29.step`).
+Changes vs v2:
+- Four D6 holes for the bed blower leads: uv (33, 42), (475.8, 42), (33, 475.75), (475.8, 475.75). Drill on assembly
+  if a lead exits elsewhere. Blower units sit on top of the deck at the four support ends (build/bed-blowers/).
+- Mains Wago DIN rail's rear deck screw moved from v 406 to v 366 (it was under the RR blower tray).
+- Foil tape, shiny side up, on the deck top inside the bed outline (mainly the middle piece). No heater insulation.
+- Held by 31 printed ledge clips (clip/deck_clip_x27.stl + 4x clip/deck_clip_short_x4.stl over the LRS/LOP DIN rails;
+  M3x8 button head + M3 T-nut each; positions moved after the 12-04 model check) in the inner side slots of
+  the frame rails and supports; pads 4.3 below the top so the panels sit flush. The middle piece is trapped under the
+  bed: it goes in and comes out from below (loosen its clips from inside the bay).
+Checked 12-04 in the model (C:\c\voron-cad\checks\bedblower_clips_check.txt): all 31 clips pass, several at exactly the
+1 mm rule; the 4 short clips clear the LRS/LOP DIN rails by 1.4 only if the rail spacers are the full 10 mm. Corner
+notches fit the model's Z-belt covers with ~1 mm each side. The model has stock Z drives, so hold each corner of the
+front and rear pieces against the real Z drive and check the notch before cutting. Blower lead holes: ~24 mm free
+below the deck down to the Z motors; leads then run along the Z-motor leads (left corners: the 54V motor lane;
+front-right: the front-rail inner-slot lane; rear-right: sleeve A under the CPAP). Keep them out of the mains lanes.
+
+---
+
+# Deck v2 (superseded by v3 above): three pieces between the low bed supports (2026-12-03, CAD thread)
 
 v1 below is VOID: the builder's 12-03 measurement means no +20 bed raise, so both bed-support 2020s stay in the frame plane
 (model Z -58.1..-38.1, printer Y 61.75..81.75 and 400..420) and would cut through a one-piece deck at the v6 height.
