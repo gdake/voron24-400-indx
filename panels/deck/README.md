@@ -1,16 +1,20 @@
+> 2026-12-05: the builder picked the printed hybrid deck (printed-C/README.md, option C rev 2). It keeps this outline and the
+> clips; only the middle's coroplast centre is still cut (359 x 317.25), and the SSR and RS-25 rail screws move 10 mm left.
+
 # Deck v3: three pieces between the low bed supports (the builder picked 2026-12-04, CAD thread)
 
 Same pieces as v2 below (top flush with the rail tops, model Z -38.1; 4.3 mm coroplast; flutes front to back).
 Files: deck_3piece_v3.dxf (R2010, mm 1:1) + deck_3piece_v3.png, make_deck_v3.py (`python make_deck_v3.py OUT clip/deck_clip_x29.step`).
 Changes vs v2:
 - Four D6 holes for the bed blower leads: uv (33, 42), (475.8, 42), (33, 475.75), (475.8, 475.75). Drill on assembly
-  if a lead exits elsewhere. Blower units sit on top of the deck at the four support ends (build/bed-blowers/).
+  if a lead exits elsewhere. Blower units sit on top of the deck at the four support ends (build/bed-blowers/; drawing shows the rev B 12-05 tray footprints, holes unchanged).
 - Mains Wago DIN rail's rear deck screw moved from v 406 to v 366 (it was under the RR blower tray).
 - Foil tape, shiny side up, on the deck top inside the bed outline (mainly the middle piece). No heater insulation.
 - Held by 31 printed ledge clips (clip/deck_clip_x27.stl + 4x clip/deck_clip_short_x4.stl over the LRS/LOP DIN rails;
   M3x8 button head + M3 T-nut each; positions moved after the 12-04 model check) in the inner side slots of
   the frame rails and supports; pads 4.3 below the top so the panels sit flush. The middle piece is trapped under the
   bed: it goes in and comes out from below (loosen its clips from inside the bay).
+Spacers (12-05): 4x 10 mm DIN rail spacers for the LRS/LOP rails, spacers/README.md. CPAP driver board mount pending.
 Checked 12-04 in the model (C:\c\voron-cad\checks\bedblower_clips_check.txt): all 31 clips pass, several at exactly the
 1 mm rule; the 4 short clips clear the LRS/LOP DIN rails by 1.4 only if the rail spacers are the full 10 mm. Corner
 notches fit the model's Z-belt covers with ~1 mm each side. The model has stock Z drives, so hold each corner of the

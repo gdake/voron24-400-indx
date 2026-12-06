@@ -51,9 +51,9 @@ HOLES = [
     (33.0, 42.0, 6.0, 'blower FL leads'), (475.8, 42.0, 6.0, 'blower FR leads'),
     (33.0, 475.75, 6.0, 'blower RL leads'), (475.8, 475.75, 6.0, 'blower RR leads'),
 ]
-# bed blower units (tray + hood footprints, deck uv), from bed_blowers_report.json
-UNITS = {'FL': (-6.4, 46.65, 48.8, 146.95), 'FR': (460.0, 46.65, 515.2, 146.95),
-         'RL': (-6.4, 370.8, 48.8, 471.1), 'RR': (460.0, 370.8, 515.2, 471.1)}
+# bed blower units rev B 12-05 (tray footprints, deck uv), from bed-blowers/out/bed_blowers_revB_report.json
+UNITS = {'FL': (-8.54, 47.35, 48.8, 146.95), 'FR': (460.0, 47.35, 517.34, 146.95),
+         'RL': (-8.54, 370.8, 48.8, 470.4), 'RR': (460.0, 370.8, 517.34, 470.4)}
 BED = (50.8, 53.2, 458.0, 460.4)   # bed plate footprint (model X -82.2..325, Y -39.8..367.4)
 # ledge clips (clip/deck_clip.py): (u, v, edge, kind). kind 'S' = short-plate clip that clears a DIN rail on 10 mm spacers.
 # v3 positions after the 12-04 model check (12 v2 clips clashed with the bay: slid along their face, 2 dropped, 4 S added).

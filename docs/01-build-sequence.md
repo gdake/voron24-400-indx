@@ -87,18 +87,27 @@ Z chain (CAD thread, full placement build/zchain/placement.md; JFLO 15x15; the b
 
 **BED HEIGHT CHECK (added 2026-11-29, do at end of Stage 4 with gantry + one INDX tool on):** CAD estimate says the nozzle bottoms out ~9-10 mm ABOVE the PEI because the builder's bed extrusions sit in the frame plane. Hand-lower the gantry until the Z carriages stop, measure nozzle tip to PEI at all 4 corners, then raise the bed by (largest gap + 5 mm) by raising the bed extrusions on brackets (CAD part; bed screws are under the magnet, do NOT cut it). The deck then gets trimmed to fit inside the 520x520 opening and rides up with the crossmembers, with edge clips in the rail slots. Deck cut plan READY: build/cad-model/deck/README.md + deck_trimmed_519_v1.png (519x519, Z-belt corner notches, CPAP D28, support M5 holes, edge clips; bed-lead D20 and Z-chain D25 provisional). DXF in OneDrive Downloads\voron-cad\deck\. Don't change the bed before this measurement. No mechanical Z endstop (Z homes on the INDX load cell).
 
+**DECK = PRINTED HYBRID option C rev 2 (the builder 2026-12-05, SUPERSEDES the coroplast front/rear pieces of v3 below; full steps build/cad-model/deck/printed-C/README.md):**
+  C1. Front and rear deck pieces are PRINTED: 2 tiles each, joined with butterfly keys, acetone-welded face down on a flat table. Don't cut them from coroplast.
+  C2. The only coroplast cut: the middle's centre, 359 x 317.25 mm, flutes front to back, holes per the README (DXF in the same folder).
+  C3. Move the SSR and RS-25 DIN rails 10 mm further LEFT than the bay layout, so their right ends clear the right strip's seam.
+  C4. Acetone-weld 3 seam joiners under the inner edge of each printed side strip (SL, SR).
+  C5. Fit the middle from below: coroplast centre first, then SL and SR, their joiners sliding under its edges. Remove in reverse.
+  C6. Same 31 ledge clips and foil tape as v3 (D2-D5 still apply). At fit-up check whether SR's rear end sags (no rear-support clip there); add a clip if it does.
 **DECK v3 (the builder picked the 3-piece deck 2026-12-04; CAD build/cad-model/deck/README.md, deck_3piece_v3.dxf/png):** three 4.3 mm coroplast pieces between the frame rails and the low bed supports, tops flush with the rail tops, flutes front to back. Held by 31 printed ledge clips (27 normal + 4 short over the LRS/LOP DIN rails), each M3x8 BHCS + M3 T-nut in the inner side slot of a rail or support. The MIDDLE piece is trapped under the bed: it goes in and out from below.
   D1. Before cutting: hold each corner of the front and rear pieces against the real Z drive and check the notch fits.
   D2. Mount the LRS-350 and LOP-600 DIN rails on FULL 10 mm spacers (the short clips clear them by only 1.4 mm).
+      Detail (build/cad-model/deck/spacers/README.md): 4 printed 10 mm spacers, two per rail. LRS rail on the FRONT piece at deck holes uv (248.5, 60.5) and (428.5, 60.5); LOP rail on the MIDDLE piece at (335, 398.5) and (415, 398.5). Stack at each screw, top down: M4x20 BHCS, M4 fender washer, coroplast, spacer, rail web, M4 nut inside the rail channel with medium threadlocker. One nut per rail also takes that rail's PE ring lug: LABEL it "PE DIN n" at both ends. Check the screw tip doesn't stand above the rail flanges. The other DIN rails (Octopus, SSR, RS-25, Wago) mount straight to the deck underside, no spacers. CPAP driver board drops 18 mm to pass under the rear support; its mount is still to come.
   D3. Mains Wago DIN rail: its rear deck screw is now at uv (492.5, 366).
   D4. Foil tape, shiny side UP, on the deck top inside the bed outline. No heater insulation.
   D5. Drill four 6 mm blower-lead holes at uv (33, 42), (475.8, 42), (33, 475.75), (475.8, 475.75).
 
-**BED BLOWERS rev A (CAD build/bed-blowers/README.md):** 4x 24V 5015 on the bed-support ends beside the bed. Printing waits on the builder's caliper + handedness check of one blower (decides which hood set).
-  B1. Tray: 2x M3x8 FHCS down into T-nuts in the support's TOP slot.
-  B2. Hood: 2x M3x8 FHCS up through the tray.
-  B3. Blower inlet UP, outlet against the hood opening; a few dabs of high-temp RTV.
-  B4. Leads drop ~20 mm through the 6 mm deck holes, then follow the Z-motor leads to Octopus FAN4 (2 pairs, VIN): left corners along the 54V motor lane, front-right along the front-rail inner-slot lane, rear-right with sleeve A under the CPAP. Keep them OUT of the mains lanes. LABEL both ends of every blower lead (e.g. BF1-BF4 by corner).
+**BED BLOWERS rev B (CAD build/bed-blowers/README.md, 2026-12-05; blowers are right-handed, hood set R):** 4x 24V 5015 on the bed-support ends beside the bed. The FL/RR hood and the FR/RL hood are DIFFERENT parts. Per unit:
+  B1. Tray onto the end of the bed support: 2x M3x8 FHCS + 2 M3 T-nuts in the support's TOP slot (the screws sit under the blower).
+  B2. Blower just drops onto the tray's two pins (through its ear holes), inlet UP. Its lead goes down the lane on its left side and out the notch at the back.
+  B3. Hood on: the blower's nozzle slides into the socket in the hood's back wall, lip over the outlet end; 2x M3x10 FHCS from the TOP into the tray posts, snug only. No RTV.
+  B4. Lead taped along the deck to its 6 mm hole (about 39 mm at FL/RR, 14 mm at FR/RL), then under the deck along the nearest Z-motor lead to Octopus FAN4 (2 pairs, VIN). Keep OUT of the mains lanes. LABEL both ends (BF1-BF4 by corner).
+  CPAP driver board carrier: steps in build/A13/cpap-bay/README.md, section "Board carrier" (plate into the rear bed support's BOTTOM slot; adapter at the front, driver at the back, both parts-side down; driver's 8-pin connector facing forward).
   Commissioning: run the SSR soak tests with the blowers ON.
 
 Gantry wiring rule (A4/CAD 2026-11-28): the AWD rear motor leads coming off the Z chain run on top of or behind the rear gantry extrusion (printer Y 498 or more) and are tied there. Nothing may hang down into the rear band behind the gantry (CPAP hose and umbilical clearance). LABEL both ends of each motor lead (M1-M8).

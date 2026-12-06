@@ -1,0 +1,288 @@
+{
+ "tiles": {
+  "F1": {
+   "piece": "FRONT",
+   "mode": "flat",
+   "u": [
+    0.5,
+    260.0
+   ],
+   "width_u": 259.5,
+   "print_bbox_mm": [
+    239.2,
+    239.2,
+    4.3
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 8.4,
+   "vol_cm3": 85.5,
+   "est_g_ABS": 62.0
+  },
+  "F2": {
+   "piece": "FRONT",
+   "mode": "flat",
+   "u": [
+    260.0,
+    519.5
+   ],
+   "width_u": 259.5,
+   "print_bbox_mm": [
+    239.2,
+    239.2,
+    4.3
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 8.4,
+   "vol_cm3": 85.5,
+   "est_g_ABS": 62.0
+  },
+  "M1": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    0.5,
+    88.5
+   ],
+   "width_u": 88.0,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    88.0
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 119.4,
+   "est_g_ABS": 118.0
+  },
+  "M2": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    88.5,
+    176.5
+   ],
+   "width_u": 88.0,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    88.0
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 118.6,
+   "est_g_ABS": 117.0
+  },
+  "M3": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    176.5,
+    264.5
+   ],
+   "width_u": 88.0,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    88.0
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 118.8,
+   "est_g_ABS": 117.0
+  },
+  "M4": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    264.5,
+    352.0
+   ],
+   "width_u": 87.5,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    87.5
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 118.0,
+   "est_g_ABS": 117.0
+  },
+  "M5": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    352.0,
+    398.0
+   ],
+   "width_u": 46.0,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    46.0
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 61.3,
+   "est_g_ABS": 61.0
+  },
+  "M6": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    398.0,
+    465.0
+   ],
+   "width_u": 67.0,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    67.0
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 89.9,
+   "est_g_ABS": 89.0
+  },
+  "M7": {
+   "piece": "MIDDLE",
+   "mode": "edge",
+   "u": [
+    465.0,
+    519.5
+   ],
+   "width_u": 54.5,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    54.5
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 73.6,
+   "est_g_ABS": 73.0
+  },
+  "R1": {
+   "piece": "REAR",
+   "mode": "flat",
+   "u": [
+    0.5,
+    255.0
+   ],
+   "width_u": 254.5,
+   "print_bbox_mm": [
+    237.2,
+    237.2,
+    4.3
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 9.4,
+   "vol_cm3": 83.7,
+   "est_g_ABS": 61.0
+  },
+  "R2": {
+   "piece": "REAR",
+   "mode": "flat",
+   "u": [
+    255.0,
+    519.5
+   ],
+   "width_u": 264.5,
+   "print_bbox_mm": [
+    244.3,
+    244.3,
+    4.3
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 5.8,
+   "vol_cm3": 86.4,
+   "est_g_ABS": 63.0
+  },
+  "SL": {
+   "piece": "MIDSIDES",
+   "mode": "edge",
+   "u": [
+    0.5,
+    80.0
+   ],
+   "width_u": 79.5,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    79.5
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 108.5,
+   "est_g_ABS": 107.0
+  },
+  "SR": {
+   "piece": "MIDSIDES",
+   "mode": "edge",
+   "u": [
+    440.0,
+    519.5
+   ],
+   "width_u": 79.5,
+   "print_bbox_mm": [
+    227.4,
+    227.4,
+    79.5
+   ],
+   "fits_256": true,
+   "margin_to_bed_edge": 14.3,
+   "vol_cm3": 108.3,
+   "est_g_ABS": 107.0
+  }
+ },
+ "total": {
+  "B_all_printed": {
+   "tiles": 11,
+   "est_g_ABS": 940.0,
+   "vol_cm3": 1041.0
+  },
+  "C_hybrid": {
+   "tiles": 6,
+   "est_g_ABS": 462.0,
+   "vol_cm3": 558.0
+  },
+  "keys": {
+   "B_all_printed": 22,
+   "C_hybrid": 4
+  },
+  "coroplast_centre_C": [
+   359.0,
+   317.25
+  ],
+  "hours_at_13mm3s": {
+   "B_all_printed": 19.3,
+   "C_hybrid": 9.5
+  },
+  "C_holes_moved": [
+   [
+    369.0,
+    199.5,
+    359.0
+   ],
+   [
+    437.0,
+    199.5,
+    427.0
+   ],
+   [
+    381.0,
+    260.5,
+    371.0
+   ],
+   [
+    431.0,
+    260.5,
+    421.0
+   ]
+  ],
+  "C_seam_under_bed_mm": [
+   29.2,
+   18.0
+  ]
+ }
+}
