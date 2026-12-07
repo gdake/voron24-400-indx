@@ -244,6 +244,15 @@ Caution before steps 4-5 (community reports): tension both A/B belts evenly and 
 10. Load-cell z_offset (start -0.15) with a first-layer test.
 Gates: XY homing repeatable within 0.05 mm; dock pickup within 0.2 mm.
 
+## Stage 8b: chamber LED strip (before panels; full details build/lighting/README.md, from the lighting thread 2026-12-06)
+1. First check the real CNC corner parts for anything already sitting in the BOTTOM slots of the top 2020s near the corners.
+2. Fit the LED carriers in the BOTTOM slot of: top FRONT (2x 210, starting at printer X 42 = 100 mm right of the left inner face, so it clears the camera), top LEFT (2x 260) and top RIGHT (2x 260). 16x M3x8 FHCS into drop-in or roll-in T-nuts.
+3. Stick the Emitever 24V strip into the carriers and slide in the diffuser film strips (~9.8 mm wide).
+4. Daisy-chain right, then front, then left, with 2 jumpers. LABEL both ends of every wire: "LED+ HE0" / "LED- HE0", "LED R-F", "LED F-L".
+5. Home run (wiring thread 2026-12-06; do during fan/LED wiring, A4 step E8.7): cut 1.4 m of 22 AWG 2-core silicone. Octopus HE0 (ferrule both cores) -> DC channel under the deck (NOT the right mains channel) -> up through the AWD deck drop (25 mm hole) with the motor cables (connectors through one at a time, then the grommet; split/brush grommet if tight) -> east inside the rear bottom extrusion's TOP slot -> up the RIGHT rear vertical's inboard (-X) slot -> into the top-right 2020's bottom slot -> right strip rear end.
+   CRITICAL: the gantry's rear-right drive frame passes that vertical face with under 1 mm to spare. Press the pair fully into the slot under a flush slot cover or flush clips. Nothing proud: no zip-tie heads, adhesive mounts or loops. Then move the gantry by hand past the whole run with the cover on and check nothing rubs.
+   LABEL both ends: "LED+ HE0" / "LED- HE0".
+
 ## Stage 9: panels and exhaust port
 
 Structural 2 mm Al panels (OSH Cut, due ~Dec 18; notes build/panels/structural/final/ORDER-NOTES.md), on arrival before mounting:

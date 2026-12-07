@@ -265,3 +265,14 @@ Assumes Wago 221 lever connectors (24–12 AWG, stranded OK, 20 A). The biggest 
 - **Optional inline splices:** Link Board 24V extension (2x 221-412 or 221-2411 inline), if the builder joins the leads instead of replacing them.
 - **Total:** 4x 221-415 + 1x 221-413 (+ optional inline 2-slot).
 - **Mounts (chosen 2026-11-28):** Printables 76910 "WAGO 221 DIN rail holder" (one design fits 412/413/415), 5 printed in ASA at 100% infill: 4 on the 90 mm Wago rail by the inlet (L, N, PE1, PE2), 1 for the 0V star on its isolated base. the builder confirmed all his Wagos are lever-type 221s.
+
+
+## 14. Chamber LED strips on HE0 (2026-12-06, lighting thread)
+
+- **Output:** HE0 (PA0), 24V switched MOSFET, PWM. Load ~14 W, ~0.6 A (HE0 is rated far above this). Strip chain: right side (rear → front), front (right → left), left side; details in `build/lighting/README.md`.
+- **Home run (A4 route):** Octopus HE0 → DC channel (keep out of the right mains channel) → up through the AWD deck drop grommet D25 (printer X 306, Y 489) alongside the 4 motor cables → east along the rear frame at deck level to the **right rear vertical** → up its inboard slot to the top → right strip rear end. The right rear vertical is picked because the chain starts at the right strip's rear end, so there's no run across the top rear (which holds the CPAP elbow at X 157 and the Link Cable at Z 552).
+- **Length:** about 0.30 m Octopus → D25, 0.17 m along the rear, 0.61 m up the vertical (deck Z -38 to top Z 572), 0.10 m to the strip and terminals = ~1.2 m. **Cut 1.4 m** (service slack at the Octopus end).
+- **Wire:** 22 AWG 2-core silicone (0.6 A is trivial). Ferrules at HE0. Noise: the LED PWM pair sharing D25 with the 54V motor cables is fine (neither is sensitive); keep it ≥50 mm from thermistor runs below the deck as usual.
+- **Labels:** `LED+ HE0` / `LED− HE0` both ends; corner jumpers `LED R-F`, `LED F-L`.
+- **CAD check (2026-12-06):** the inboard (-X) slot of the right rear vertical is clear of the Z belt (26 mm away) and the Z drive (below the frame). BUT the gantry's rear-right AWD drive frame sweeps past that face with only ~0.7 mm to spare, so the pair must sit **fully inside the slot** (6.4 mm deep, pair ~1.8 mm) under a flush slot cover or flush printed clips: no zip-tie heads, adhesive mounts or loops proud of the face. Run "east along the rear" inside the rear bottom extrusion's TOP slot (it meets the vertical's -X face at the corner; 30 mm behind the Z belt, clear of the RR blower). At the top, turn into the top-right 2020's bottom slot (7+ mm from the Z tensioner). Before closing up, move the gantry past the slot by hand with the cover fitted (the model's drive frame is a stand-in).
+- **D25:** 4 motor leads (~14.5 mm bundle) + the pair ≈ 17 mm. Fine in a 25 mm hole if the grommet opening is ≥18 mm, or use a split/brush grommet. Feed connectors through one at a time before fitting the grommet.

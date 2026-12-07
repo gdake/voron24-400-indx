@@ -96,7 +96,9 @@ Keep these open while you work:
 5. FAN5 → driver-duct fan, 12V.
 6. 4-pin PC fans: connect + and − only. Leave the PWM wire open and insulated.
 
-🏷 **LABEL check (E8):** both ends of every fan lead: F0–F5.
+7. **Chamber LEDs → HE0 (PA0)** (lighting thread, 2026-12-06). 22 AWG 2-core silicone, about 1.4 m cut length. Route: from the Octopus HE0 terminal along the DC channel (never the right mains channel), up through the AWD deck drop grommet (D25, printer X 306, Y 489) with the motor cables, east inside the rear bottom extrusion's TOP slot to the RIGHT rear vertical, up that vertical's inboard (-X) slot, then into the top-right 2020's bottom slot to the right strip's rear end. The gantry's rear-right drive frame passes that face with under 1 mm to spare, so press the pair FULLY into the slot and close it with a flush slot cover or flush printed clips. Nothing may stick out: no zip-tie heads, adhesive mounts or loops. Then move the gantry by hand past the whole run with the cover fitted and check that nothing rubs. Feed the connectors through D25 one at a time before fitting the grommet (split or brush grommet if the bundle is tight). Ferrule both cores at HE0. + goes to the strip +, HE0 − (switched) to the strip −.
+
+🏷 **LABEL check (E8):** both ends of every fan lead: F0–F5, and the LED home run: `LED+ HE0` / `LED− HE0` at the Octopus and at the strip. Jumpers: `LED R-F`, `LED F-L` at both ends.
 
 ## E9. Pi, USB, screen, INDX link
 
@@ -166,5 +168,7 @@ Keep these open while you work:
 | U5 | Webcam → Pi | `USB CAM` |
 | U6 | INDX Link Cable | `INDX LINK  BOARD↔HEAD` |
 | U7 | Beacon → head USB (later) | `BEACON USB` |
+| LED | HE0 → chamber LED strips (home run) | `LED+ HE0` / `LED− HE0` |
+| LED-RF / LED-FL | Strip corner jumpers | `LED R-F` / `LED F-L` |
 | S1 | HE1 → SSR control | `SSR CTRL + HE1+ ↔ SSR3` / `SSR CTRL − HE1− ↔ SSR4` |
 

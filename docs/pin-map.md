@@ -41,7 +41,7 @@ The INDX head does its own induction heating on its own MCU. The Octopus heater 
 |---|---|---|---|
 | HE1 | PA3 | Bed SSR control: Omron G3NA-210B-UTU (5–24 VDC input) on a finned heatsink. Bed: Keenovo 1000 W 120V (8.3 A). `max_power: 1.0`, with 0.8 as the fallback if the heatsink runs hot (wiring-plan §10). | FINAL |
 | HE2 | PB0 | Chamber heater (SSR or DC heater) | PLACEHOLDER (deferred) |
-| HE0 | PA0 | Spare. Leave unconnected. | — |
+| HE0 | PA0 | **Chamber LED strips** (24V, ~14 W, ~0.6 A, PWM): `[output_pin chamber_lights]`, pwm True, cycle_time 0.005. Route and labels: wiring-plan §14. | LED+ HE0 / LED− HE0 |
 | HE3 | PB11 | Reserved: chamber heater fan if the deferred heater ever gets one (24V fan only, VIN switched). FAN4 now goes to the bed fans (A13). | Reserved |
 | BED-OUT | PA1 | Not used. Bed is mains-powered through the SSR, so the BED-POWER input stays empty. | — |
 
