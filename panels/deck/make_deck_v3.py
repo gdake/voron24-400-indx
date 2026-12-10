@@ -66,7 +66,7 @@ CLIPS = ([(36, GAP, 'front rail', 'N'), (483, GAP, 'front rail', 'N')] +
          [(u, SUP_R[0] - GAP, 'rear support', 'N') for u in (37, 200, 314)] +
          [(u, SUP_R[0] - GAP, 'rear support', 'S') for u in (360, 419)] +           # over the LOP-600 DIN rail (u 440 hit the bed-heater mains lane)
          [(u, SUP_R[1] + GAP, 'rear support', 'N') for u in (77, 300, 430)] +
-         [(GAP, 460, 'left rail', 'N'), (520 - GAP, 460, 'right rail', 'N')] +
+         [(GAP, 460, 'left rail', 'N'), (520 - GAP, 473, 'right rail', 'N')] +   # 12-09: right clip was 460, hit the inlet fuse holder (SolidCraft check)
          [(u, 520 - GAP, 'rear rail', 'N') for u in (118, 308, 418)])
 
 def which_piece(v):

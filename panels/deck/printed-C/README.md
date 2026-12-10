@@ -43,3 +43,13 @@ To check at fit-up: the SR rear end has no rear-support clip (the bed-heater mai
 right-rail clips and the v 400 joiner; add a clip if it sags. Pending model check once Fusion is free: anything under
 the deck at the strip seams (LV-left channel near u 80, right mains channel near u 440) and room for the SSR and RS-25
 rails 10 mm further left.
+
+## Update 2026-12-09 (CAD hub, Fusion v58 / SolidCraft check)
+- The right-rail clip on the REAR piece moves from v 460 to v 473 (13 mm further back): at 460 it hit the inlet fuse holder.
+  The other 30 clips are unchanged. Source `../make_deck_v3.py`, plan `../deck_3piece_v3.png`.
+- Wire channels under the deck must be fixed to ONE deck part only, so the strips can lift out from the top. The LV-left
+  channel moves fully under SL, model X -80..-54 / u 53..79, Y 9..318 (the centre option touched the Octopus, its terminals
+  and the USB lane; checked in Fusion v59 + SolidCraft v004, 12-09). It now overlaps where the loose 54V motor bundle and the
+  sleeve A/B risers run (X -85..-67), so those move BESIDE it, outboard at X -106..-80 / u 27..53, still under SL (the builder 12-09; model round 4 running). The
+  mains front channel is cut in two at the right seam (X 307 model / u 440): one piece on the centre, one on SR, with the
+  wires running through both.

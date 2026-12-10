@@ -100,6 +100,15 @@ Z chain (CAD thread, full placement build/zchain/placement.md; JFLO 15x15; the b
      - Strips drop in from the TOP: inner edge onto the joiners, outer edge onto the side-rail clips, ends onto the support clips.
      - Later swap to printed SR: remove the 2 rail screws, lift out, drop the new one in, refit screws. No rewiring.
      - Bowed printed SL: optional rescue = clamp flat between two boards, ~85 C for 15 min, cool under the clamp. Coroplast is the safe default.
+  C4c. CAD model check 2026-12-09 (Fusion v58):
+     - Clip move: the right-rail clip on the REAR deck piece goes at 473 mm from the frame's inner FRONT face (not 460; 460 hits the inlet fuse holder). Other 30 clips unchanged. Plan build/cad-model/deck/deck_3piece_v3.png.
+     - Wire channels: each under-deck channel screws to ONE deck part only, so the side strips still lift out from the top. LV-left channel: under SL (decided 2026-12-09, see C4d). Mains front channel: CUT IN TWO at the right seam, one piece on the centre and one on SR, wires running through both.
+  C4d. BAY LEFT WIRING ROUTE (the builder picked 2026-12-09, Fusion v60; also in printed-C/README.md):
+     - LV channel (Ch 1, 26 x 23 slotted duct) hangs under the LEFT strip SL, 53..79 mm from the left frame inner face, running 102..411 mm back along the deck. Fix it to SL ONLY, so SL still lifts out from the top with the duct on it.
+     - Loose 54V motor bundle + SLEEVE A/B risers: just outboard of the duct, 33..51 mm from the left inner face (2 mm gap to the duct). Under the front and rear bed supports they dip to 2..22 mm below the support bottom.
+     - One Z lead (slot to motor lane) stays where it was and joins the bundle near the front: moving it would hit deck clip 01 and the Z motor mount.
+     - Tight spots (model): 2.0 mm to the duct, the supports and deck clips 10/19; 6.5 mm to the front NEMA17s. Dress the bundle tight. No deck holes change; risers end just under the deck.
+     - LABEL every wire at BOTH ends as it goes in (motor leads M1-M8, sleeve leads per the A4 plan).
   C6. Same 31 ledge clips and foil tape as v3 (D2-D5 still apply). At fit-up check whether SR's rear end sags (no rear-support clip there); add a clip if it does.
 **DECK v3 (the builder picked the 3-piece deck 2026-12-04; CAD build/cad-model/deck/README.md, deck_3piece_v3.dxf/png):** three 4.3 mm coroplast pieces between the frame rails and the low bed supports, tops flush with the rail tops, flutes front to back. Held by 31 printed ledge clips (27 normal + 4 short over the LRS/LOP DIN rails), each M3x8 BHCS + M3 T-nut in the inner side slot of a rail or support. The MIDDLE piece is trapped under the bed: it goes in and out from below.
   D1. Before cutting: hold each corner of the front and rear pieces against the real Z drive and check the notch fits.
@@ -113,6 +122,7 @@ Z chain (CAD thread, full placement build/zchain/placement.md; JFLO 15x15; the b
   B1. Tray onto the end of the bed support: 2x M3x8 FHCS + 2 M3 T-nuts in the support's TOP slot (the screws sit under the blower).
   B2. Blower just drops onto the tray's two pins (through its ear holes), inlet UP. Its lead goes down the lane on its left side and out the notch at the back.
   B3. Hood on: the blower's nozzle slides into the socket in the hood's back wall, lip over the outlet end; 2x M3x10 FHCS from the TOP into the tray posts, snug only. No RTV.
+  B3a. Hand clearance check: lower the gantry by hand to the bottom with the head at the front docks, then again at the rear stop. The right XY joint's M3 screw heads pass the FR/RR blower hoods with only ~2.4 mm in the model; confirm a visible gap (real CNC parts vary).
   B4. Lead taped along the deck to its 6 mm hole (about 39 mm at FL/RR, 14 mm at FR/RL), then under the deck along the nearest Z-motor lead to Octopus FAN4 (2 pairs, VIN). Keep OUT of the mains lanes. LABEL both ends (BF1-BF4 by corner).
   CPAP driver board carrier: steps in build/A13/cpap-bay/README.md, section "Board carrier" (plate into the rear bed support's BOTTOM slot; adapter at the front, driver at the back, both parts-side down; driver's 8-pin connector facing forward).
   Commissioning: run the SSR soak tests with the blowers ON.

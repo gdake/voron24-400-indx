@@ -38,3 +38,13 @@ real underside -42.4. Changes vs v6.3 (model coords; pending the builder's deck 
 - LV-left channel: Y 9..318. Lanes that cross a support dip under it (~Z -60..-65).
 - Screen cable: stay below Z -94.3 under the LRS-350 terminals (X 73..98, Y -113..-55).
 Offline check: C:\c\voron-cad\checks\bay_low_check.py (the desktop PC).
+
+## v6.5 (Fusion v60, 2026-12-09): LV channel under SL, 54V motor bundle beside it
+- LV-left channel (Ch 1) moves fully under the SL deck strip: model X -80..-54 (deck u 53..79), Y 9..318; fixed to SL only.
+  The centre-piece option touched the Octopus, its terminals and the USB lane.
+- LANE 54V MOTOR bundle + SLEEVE A/B risers move outboard beside it (the builder 12-09): X -100..-82 (u 33..51), 2.0 gap to the
+  channel. Dips to Z -80.1..-60.1 under the front support (Y -15.5..19.5) and rear support (Y 312.5..347). 54V crossover
+  extended X -82..-67 to reach it. The Z lead from the slot to the motor lane stays at X -85..-67 and joins at Y -30
+  (moving it hits deck clip 01 + the Z motor mount).
+- Min clearances: channel / supports / clips 10, 19: 2.0-2.25; BB FL/RL trays 4.2; blowers 6.2; NEMA17 front 6.5, rear 10;
+  left Z drive >= 19; side 2020 >= 33; CPAP carrier >= 27. No deck hole changes (risers end 0.2 under the deck).
